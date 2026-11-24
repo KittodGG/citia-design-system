@@ -231,7 +231,7 @@ public sealed class FieldTagHelper : TagHelper
             TagBuilder input;
             if (For is null) input = Manual("input", attrs, Value, selfClosing: true);
             else if (isPassword) input = _generator.GeneratePassword(ViewContext, For.ModelExplorer, For.Name, null, attrs);
-            else input = _generator.GenerateTextBox(ViewContext, For.ModelExplorer, For.Name, null, null, attrs);
+            else input = _generator.GenerateTextBox(ViewContext, For.ModelExplorer, For.Name, InputValue(For.Model, type, isNumber), null, attrs);
 
             var wrapper = new TagBuilder("div");
             wrapper.AddCssClass("ds-input");
@@ -321,6 +321,27 @@ public sealed class FieldTagHelper : TagHelper
         output.Attributes.Clear();
         Classes.Add(output, "ds-field" + (Horizontal ? " is-horizontal" : "") + (Wide ? " is-wide" : "") + (wrapperClass is { Length: > 0 } ? " " + wrapperClass : ""));
         output.Content.SetHtmlContent(content);
+    }
+
+    /// <summary>
+    /// The model value of an asp-for field as its control expects it. A posted value (ModelState) still wins inside the
+    /// generator. Numbers are invariant because the numeric control is a text input that ds.js and model binding read
+    /// with a decimal point; date and time inputs need ISO text.
+    /// </summary>
+    static object? InputValue(object? model, string type, bool isNumber)
+    {
+        if (model is null) return null;
+        if (isNumber && model is IFormattable number) return number.ToString(null, CultureInfo.InvariantCulture);
+        return (type, model) switch
+        {
+            ("date", DateTime d) => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            ("date", DateOnly d) => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            ("datetime-local", DateTime d) => d.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture),
+            ("month", DateTime d) => d.ToString("yyyy-MM", CultureInfo.InvariantCulture),
+            ("time", TimeOnly t) => t.ToString("HH:mm", CultureInfo.InvariantCulture),
+            ("time", TimeSpan t) => t.ToString(@"hh\:mm", CultureInfo.InvariantCulture),
+            _ => model,
+        };
     }
 
     static TagBuilder Manual(string tag, Dictionary<string, object> attrs, string? value, bool selfClosing = false)

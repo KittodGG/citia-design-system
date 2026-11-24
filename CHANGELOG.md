@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow SemVer: a change to a token or class that forces a project to change its markup raises the major version. 
 
+## 2.0.3 - 25 Nov 2026
+
+### Fixed
+
+- `<ds-field asp-for>` now writes the model value into text, number, date and time controls. Edit forms opened with an existing record showed empty fields, and a required field then failed validation on save. Numbers are written with a decimal point (the numeric control is a text input), dates and times as ISO text; a posted value still takes precedence.
+
 ## 2.0.2 - 4 Nov 2026
 
 ### Fixed

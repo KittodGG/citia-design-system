@@ -2,10 +2,16 @@
 title: Changelog
 group: reference
 order: 5
-summary: Release history: 2.0.2 (offline install), 2.0.1 (NuGet package), 2.0.0 (universal, bilingual, complete catalog) and 1.0.0 (first release).
+summary: Release history: 2.0.3 (asp-for field values), 2.0.2 (offline install), 2.0.1 (NuGet package), 2.0.0 (universal, bilingual, complete catalog) and 1.0.0 (first release).
 ---
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow SemVer: a change to a token or class that forces a project to change its markup raises the major version. The same text is in `CHANGELOG.md` at the repository root.
+
+## 2.0.3 - 25 Nov 2026
+
+### Fixed
+
+- `<ds-field asp-for>` now writes the model value into text, number, date and time controls. Edit forms opened with an existing record showed empty fields, and a required field then failed validation on save. Numbers are written with a decimal point (the numeric control is a text input), dates and times as ISO text; a posted value still takes precedence.
 
 ## 2.0.2 - 4 Nov 2026
 

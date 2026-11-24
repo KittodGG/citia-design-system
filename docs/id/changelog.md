@@ -2,10 +2,16 @@
 title: Catatan perubahan
 group: reference
 order: 5
-summary: Riwayat rilis: 2.0.2 (instalasi offline), 2.0.1 (paket NuGet), 2.0.0 (universal, dua bahasa, katalog lengkap) dan 1.0.0 (rilis pertama).
+summary: Riwayat rilis: 2.0.3 (nilai field asp-for), 2.0.2 (instalasi offline), 2.0.1 (paket NuGet), 2.0.0 (universal, dua bahasa, katalog lengkap) dan 1.0.0 (rilis pertama).
 ---
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Versi mengikuti SemVer: perubahan token atau class yang memaksa proyek mengubah markup menaikkan versi mayor. Teks yang sama ada di `CHANGELOG.md` di akar repositori (bahasa Inggris).
+
+## 2.0.3 - 25 Nov 2026
+
+### Diperbaiki
+
+- `<ds-field asp-for>` kini menulis nilai model ke kontrol teks, angka, tanggal dan waktu. Formulir ubah untuk data yang sudah ada sebelumnya tampil kosong, sehingga field wajib gagal validasi saat disimpan. Angka ditulis dengan titik desimal (kontrol angka adalah input teks), tanggal dan waktu dalam format ISO; nilai yang dikirim tetap didahulukan.
 
 ## 2.0.2 - 4 Nov 2026
 
