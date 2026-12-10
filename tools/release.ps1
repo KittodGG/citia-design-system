@@ -13,7 +13,8 @@
        If that changes a committed file, the release stops: commit the regenerated files first.
     6. Pack, bundle (tools/bundle.ps1), smoke test the package, and smoke test the offline installer on a simulated
        machine without internet.
-    7. Upload to the feed over SSH; smoke test again from the live feed, as a developer would.
+    7. Upload to the feed folder on the server (tools/remote.ps1: Bitvise profile or OpenSSH alias); smoke test again
+       from the live feed, as a developer would.
     8. GitHub release v<version> with the .nupkg, citia-ds-offline-<version>.zip and citia-ds-static-<version>.zip.
   The documentation site is deployed separately with tools/deploy-site.ps1.
 
@@ -21,9 +22,9 @@
   powershell -NoProfile -File tools/release.ps1
 #>
 param(
-    # SSH host alias from ~/.ssh/config; the feed folder is relative to the deploy user's home.
-    [string] $SshHost = $(if ($env:CITIA_DS_SSH_HOST) { $env:CITIA_DS_SSH_HOST } else { 'citia-ds-staging' }),
-    [string] $FeedDir = 'apps/citia-ds-feed',
+    # Feed folder on the server (absolute). The server is reached through tools/remote.ps1: set
+    # CITIA_DS_BITVISE_PROFILE (Bitvise .tlp profile) or CITIA_DS_SSH_HOST (OpenSSH alias); no server details in the repo.
+    [string] $FeedDir = '/var/lib/citia-ds-feed',
     [string] $FeedUrl = 'https://design.citia-engineering.com/nuget/v3/index.json',
     [string] $Repo = 'KittodGG/citia-design-system',
     [string] $Dotnet = $(if ($env:DOTNET) { $env:DOTNET } elseif (Test-Path "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe") { "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe" } else { 'dotnet' }),
@@ -36,6 +37,8 @@ $root = Split-Path $PSScriptRoot -Parent
 $csproj = Join-Path $root 'src/Citia.DesignSystem/Citia.DesignSystem.csproj'
 $out = Join-Path $root 'artifacts/release'
 $ps = (Get-Process -Id $PID).Path   # run child scripts in a separate process: they end with `exit`
+. (Join-Path $PSScriptRoot 'remote.ps1')
+$remote = Get-RemoteName
 
 function Exec([string] $exe, [string[]] $argv) {
     & $exe @argv
@@ -108,12 +111,13 @@ Exec $ps @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $smoke, '-Packag
 Step 'Smoke test: offline installer, no internet'
 Exec $ps @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $smoke, '-InstallFrom', $offline, '-Offline', '-Version', $version, '-Dotnet', $Dotnet)
 
-Step "Upload to $SshHost`:$FeedDir"
+Step "Upload to $remote`:$FeedDir"
 $name = Split-Path $nupkg -Leaf
-Exec 'ssh' @('-o', 'BatchMode=yes', $SshHost, "mkdir -p '$FeedDir' && test ! -e '$FeedDir/$name'")
-Exec 'scp' @('-q', '-o', 'BatchMode=yes', $nupkg, "${SshHost}:$FeedDir/$name.uploading")
-# Rename after the upload completes: the feed only lists *.nupkg, so a half-uploaded file is never offered.
-Exec 'ssh' @('-o', 'BatchMode=yes', $SshHost, "mv -n '$FeedDir/$name.uploading' '$FeedDir/$name' && ls -l '$FeedDir/$name'")
+Invoke-Remote "test ! -e '$FeedDir/$name'"
+Send-RemoteFile $nupkg "$name.uploading"
+# The feed folder belongs to root. Install after the upload completes: the feed only lists *.nupkg, so a half-uploaded
+# file is never offered. A published version is never replaced (install refuses nothing, so test first).
+Invoke-Remote "test ! -e '$FeedDir/$name' && sudo install -m 0644 ~/$name.uploading '$FeedDir/$name' && rm -f ~/$name.uploading && ls -l '$FeedDir/$name'"
 
 Step 'Live feed'
 $listed = (& curl.exe -s $flat) -join ''

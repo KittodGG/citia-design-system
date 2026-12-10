@@ -73,7 +73,7 @@ Pembaruan cukup mengubah satu baris di `Directory.Packages.props`. Central packa
 
 ## Menerbitkan rilis
 
-Untuk maintainer design system. Anda butuh .NET 10 SDK, PowerShell, akses SSH ke server staging sebagai user deploy lewat alias `citia-ds-staging` di `~/.ssh/config` (atau set `CITIA_DS_SSH_HOST`), dan GitHub CLI yang sudah login dengan akses tulis ke `KittodGG/citia-design-system`.
+Untuk maintainer design system. Anda butuh .NET 10 SDK, PowerShell, akses sudo ke server dokumentasi, dan GitHub CLI yang sudah login dengan akses tulis ke `KittodGG/citia-design-system`. Arahkan skrip ke server lewat `CITIA_DS_BITVISE_PROFILE` (path profil Bitvise SSH Client yang berisi host, user dan client key) atau `CITIA_DS_SSH_HOST` (alias OpenSSH di `~/.ssh/config`); profil Bitvise dipakai bila keduanya diisi. Detail server tidak pernah masuk ke repositori.
 
 1. Buat perubahannya, beserta dokumentasinya dalam bahasa Inggris dan Indonesia.
 2. Naikkan `<Version>` di `src/Citia.DesignSystem/Citia.DesignSystem.csproj` sesuai tabel di atas.
@@ -110,5 +110,5 @@ Setelah itu skrip membuat rilis GitHub `v<versi>` berisi `.nupkg` (file yang sam
 Smoke test juga bisa dijalankan sendiri kapan saja:
 
 ```powershell
-powershell -NoProfile -File tools/smoke-test.ps1 -Source https://design.citia-engineering.com/nuget/v3/index.json -Version 2.0.2
+powershell -NoProfile -File tools/smoke-test.ps1 -Source https://design.citia-engineering.com/nuget/v3/index.json -Version 2.1.0
 ```

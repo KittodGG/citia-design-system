@@ -59,14 +59,14 @@ Every component page shows its markup and tag helper. Build a full screen with t
 | --- | --- | --- |
 | `-Project` | current folder | The web project folder or `.csproj`. |
 | `-From` | `feed` | Where the package comes from: `feed`, `github`, a `.nupkg`, a folder or the offline `.zip`. |
-| `-Version` | latest stable | The version to install, for example `2.0.2`. |
+| `-Version` | latest stable | The version to install, for example `2.1.0`. |
 | `-Vendor` | off | Keep the package in `packages/` even when online, so the app never needs the feed. |
 | `-NoWire` | off | Add the package only; leave `_ViewImports` and the layout alone. |
 
 With `irm`, pass options like this:
 
 ```powershell
-& ([scriptblock]::Create((irm https://design.citia-engineering.com/install.ps1))) -Version 2.0.2 -Vendor
+& ([scriptblock]::Create((irm https://design.citia-engineering.com/install.ps1))) -Version 2.1.0 -Vendor
 ```
 
 ## Install by hand

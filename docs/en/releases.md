@@ -73,7 +73,7 @@ An update is a one-line change to `Directory.Packages.props`. Central package ma
 
 ## Publish a release
 
-For the design system maintainer. You need the .NET 10 SDK, PowerShell, SSH access to the staging server as the deploy user through the alias `citia-ds-staging` in `~/.ssh/config` (or set `CITIA_DS_SSH_HOST`), and the GitHub CLI signed in with write access to `KittodGG/citia-design-system`.
+For the design system maintainer. You need the .NET 10 SDK, PowerShell, sudo access to the documentation server, and the GitHub CLI signed in with write access to `KittodGG/citia-design-system`. Point the scripts at the server with `CITIA_DS_BITVISE_PROFILE` (path to a Bitvise SSH Client profile that holds host, user and client key) or `CITIA_DS_SSH_HOST` (an OpenSSH alias in `~/.ssh/config`); the profile wins when both are set. Server details never go into the repository.
 
 1. Make the change, with its documentation in English and Indonesian.
 2. Raise `<Version>` in `src/Citia.DesignSystem/Citia.DesignSystem.csproj` according to the table above.
@@ -110,5 +110,5 @@ Then it creates the GitHub release `v<version>` with the `.nupkg` (the same file
 You can run the smoke test on its own at any time:
 
 ```powershell
-powershell -NoProfile -File tools/smoke-test.ps1 -Source https://design.citia-engineering.com/nuget/v3/index.json -Version 2.0.2
+powershell -NoProfile -File tools/smoke-test.ps1 -Source https://design.citia-engineering.com/nuget/v3/index.json -Version 2.1.0
 ```

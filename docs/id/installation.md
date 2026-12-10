@@ -59,14 +59,14 @@ Setiap halaman komponen menampilkan markup dan tag helper-nya. Bangun satu layar
 | --- | --- | --- |
 | `-Project` | folder saat ini | Folder proyek web atau `.csproj`. |
 | `-From` | `feed` | Sumber paket: `feed`, `github`, file `.nupkg`, folder, atau `.zip` offline. |
-| `-Version` | stabil terbaru | Versi yang dipasang, misalnya `2.0.2`. |
+| `-Version` | stabil terbaru | Versi yang dipasang, misalnya `2.1.0`. |
 | `-Vendor` | mati | Simpan paket di `packages/` walau online, jadi aplikasi tidak pernah butuh feed. |
 | `-NoWire` | mati | Hanya menambahkan paket; `_ViewImports` dan layout tidak diubah. |
 
 Dengan `irm`, berikan opsi seperti ini:
 
 ```powershell
-& ([scriptblock]::Create((irm https://design.citia-engineering.com/install.ps1))) -Version 2.0.2 -Vendor
+& ([scriptblock]::Create((irm https://design.citia-engineering.com/install.ps1))) -Version 2.1.0 -Vendor
 ```
 
 ## Pasang manual
