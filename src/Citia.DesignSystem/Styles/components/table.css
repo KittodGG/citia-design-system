@@ -313,8 +313,15 @@
 
   .ds-row-actions {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
     gap: 0.25rem;
+  }
+
+  /* A POST action is a form around one button; the form takes no space of its own. */
+  .ds-row-actions > form {
+    display: inline-flex;
+    margin: 0;
   }
 
   /* ---------- Sort header: link (server) or button (client) ---------- */
@@ -1105,6 +1112,16 @@
       display: none;
     }
 
+    /* In a card the actions cell spans the card (not the 1% column of the table) and its buttons start at the reading edge. */
+    :is(.ds-table, .ds-list-table) tbody td.ds-actions-cell {
+      width: auto;
+    }
+
+    :is(.ds-table, .ds-list-table) .ds-actions-cell > .ds-row-actions {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
     .ds-bulk-bar__count {
       flex-basis: 100%;
     }
@@ -1185,8 +1202,9 @@
 /* Overrides of daisyUI component styles: daisyUI 5 emits part of its rules in the utilities layer,
    so these must live there too. */
 @layer utilities {
-  .ds-row-actions > .btn,
-  .ds-row-actions summary.btn {
+  /* Text buttons only: square and icon buttons keep their zero padding. */
+  .ds-row-actions > .btn:not(.btn-square, .btn-circle, .ds-icon-button),
+  .ds-row-actions summary.btn:not(.btn-square, .btn-circle, .ds-icon-button) {
     padding-inline: 0.65rem;
   }
 

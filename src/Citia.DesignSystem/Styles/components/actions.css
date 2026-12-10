@@ -46,6 +46,34 @@
     --_bd0: var(--_sbd, var(--ds-control-border));
   }
 
+  /* Tone on icon buttons. On .btn a tone class alone is a solid fill; on an icon button the solid fill belongs to .is-filled.
+     Standard, outlined and tonal take the tone text colour (--_ct, at least 4.3:1 on base-100/200 in both themes) for the glyph,
+     the hover and pressed layer, the selected state and, for status tones, the focus ring. Outlined mixes its edge from the tone.
+     .is-danger shares the layers and the ring and keeps its own outlined edge. */
+  .ds-icon-button:is(.btn-primary, .btn-accent, .btn-neutral, .btn-info, .btn-success, .btn-warning, .btn-error, .btn-destructive, .is-danger):not(.is-filled) {
+    --_ly: var(--_ct);
+    --_hv: calc(var(--ds-opacity-state-hover) * 100%);
+    --_pv: calc(var(--ds-opacity-state-pressed) * 100%);
+    --_sel: var(--_ct);
+    --_selfg: var(--_ct);
+    --_selbd: var(--_ct);
+    --_ringc: var(--_ct);
+    --_ringc-sel: var(--_ct);
+    --_div: initial;
+  }
+
+  .ds-icon-button:is(.btn-primary, .btn-accent, .btn-neutral, .btn-info, .btn-success, .btn-warning, .btn-error, .btn-destructive):not(.is-filled, .is-tonal) {
+    --_fg0: var(--_ct);
+  }
+
+  .ds-icon-button.is-outlined:is(.btn-primary, .btn-accent, .btn-neutral, .btn-info, .btn-success, .btn-warning, .btn-error, .btn-destructive) {
+    --_bd0: color-mix(in oklab, var(--_ct) 72%, transparent);
+  }
+
+  .ds-icon-button:is(.btn-info, .btn-success, .btn-warning, .btn-error, .btn-destructive, .is-danger):not(.is-filled):is(:focus-visible, [data-ds-demo="focus"]) {
+    outline-color: var(--_ct);
+  }
+
   /* Badge slot: the dot or count sits on the top corner and is cut out with a 2 px ring in the surface colour. */
   .ds-icon-button__badge {
     position: absolute;
