@@ -19,7 +19,7 @@ Versions follow SemVer, `major.minor.patch`.
 | Change | Example | What an app has to do |
 | --- | --- | --- |
 | Patch | `2.0.1 → 2.0.2` | Nothing. Fixes only, markup stays the same. |
-| Minor | `2.0.2 → 2.1.0` | Nothing. New components, attributes or tokens; existing markup keeps working. |
+| Minor | `2.0.2 → 2.1.0` | Nothing required. New components, attributes or tokens; a minor may change how existing markup looks or behaves, always listed under Changed in the changelog. |
 | Major | `2.1.0 → 3.0.0` | Follow the migration guide: a token, class or tag helper that apps use has changed. |
 
 A published version is never replaced or removed. A fix always comes as a new version.

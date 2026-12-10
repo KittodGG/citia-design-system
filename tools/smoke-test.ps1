@@ -184,7 +184,20 @@ app.Run();
 <ds-row-actions label="Actions for PRJ-1024">
     <ds-icon-button id="smoke-ib" icon="pencil" label="Edit PRJ-1024" tone="primary" size="sm" />
     <ds-icon-button id="smoke-ib-title" icon="trash" label="Delete PRJ-1024" tone="danger" size="sm" tooltip="false" />
+    <ds-icon-button id="smoke-ib-dr" icon="trash" label="Delete" disabled-reason="Locked" size="sm" />
+    <ds-icon-button id="smoke-ib-t" icon="pencil" label="Edit" title="Custom" size="sm" />
 </ds-row-actions>
+
+@{
+    var smokeNav = new Citia.DesignSystem.Ui.NavModel(
+        new[]
+        {
+            new Citia.DesignSystem.Ui.NavItem("Smoke keyed", "/", "bell", Key: "smoke"),
+            new Citia.DesignSystem.Ui.NavItem("Smoke plain", "/plain", "bell"),
+        },
+        Array.Empty<Citia.DesignSystem.Ui.NavGroup>());
+}
+<div id="smoke-nav"><partial name="_DsSidebarNav" model="smokeNav" /></div>
 '@
 
     Write-Utf8 (Join-Path $PWD 'Pages/Index.cshtml.cs') @'
@@ -232,6 +245,13 @@ public class IndexModel : PageModel
         Check ($ib -match 'class="[^"]*\bbtn-primary\b') 'ds-icon-button tone="primary" renders btn-primary'
         $ibTitle = [regex]::Match($html, '<button[^>]*\sid="smoke-ib-title"[^>]*>').Value
         Check ($ibTitle -match '\stitle="Delete PRJ-1024"' -and $ibTitle -notmatch 'data-ds-tooltip') 'ds-icon-button tooltip="false" renders the native title'
+        $ibDr = [regex]::Match($html, '<button[^>]*\sid="smoke-ib-dr"[^>]*>').Value
+        Check ($ibDr -match 'aria-disabled="true"' -and $ibDr -match 'data-ds-tooltip="Locked"' -and $ibDr -match 'data-ds-tooltip-title="Delete"' -and $ibDr -notmatch '\stitle=') 'ds-icon-button disabled-reason renders aria-disabled, a rich tooltip and no title'
+        $ibT = [regex]::Match($html, '<button[^>]*\sid="smoke-ib-t"[^>]*>').Value
+        Check ($ibT -match 'data-ds-tooltip="Custom"' -and $ibT -notmatch '\stitle=') 'ds-icon-button title becomes the DS tooltip text and no title'
+        $navKeys = [regex]::Matches($html, 'data-ds-nav-key="smoke"').Count
+        $navAll = [regex]::Matches($html, 'data-ds-nav-key=').Count
+        Check ($navKeys -eq 1 -and $navAll -eq 1) "_DsSidebarNav writes data-ds-nav-key only for the item with a Key (found $navKeys of $navAll)"
         $group = [regex]::Match($html, '<div[^>]*\bds-row-actions\b[^>]*>').Value
         Check ($group -match 'role="group"' -and $group -match 'aria-label="Actions for PRJ-1024"') 'ds-row-actions renders a named group'
 

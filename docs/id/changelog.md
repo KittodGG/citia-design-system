@@ -7,19 +7,20 @@ summary: Riwayat rilis: 2.1.0 (tone dan tooltip icon button, aksi baris), 2.0.3 
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Versi mengikuti SemVer: perubahan token atau class yang memaksa proyek mengubah markup menaikkan versi mayor. Teks yang sama ada di `CHANGELOG.md` di akar repositori (bahasa Inggris).
 
-## 2.1.0 - 2026-12-10
+## 2.1.0 - 10 Des 2026
 
 ### Diubah
 
 - Tone kini tampak pada icon button standard dan outlined. `btn-primary`, `btn-info`, `btn-success`, `btn-warning`, `btn-error`, `btn-neutral`, dan `btn-accent` mewarnai ikon, layer hover, tekan, dan terpilih, serta focus ring untuk tone status; outlined mencampur tepinya dari tone. Sebelumnya hanya icon button tonal dan filled yang menampilkan tone, sehingga aplikasi yang sudah memberi tone pada icon button standard atau outlined akan melihat warnanya berubah. Ikon bertone terukur 4,3:1 atau lebih di kedua tema. Lihat [Icon button](./icon-button.md#tone).
 - `<ds-icon-button>` menampilkan tooltip DS secara bawaan: ia menulis `data-ds-tooltip` (label) dan `data-ds-tooltip-named` di samping `aria-label`, dan tidak lagi menulis `title` native. Dengan `disabled-reason` tooltip menampilkan label dan alasannya; `aria-disabled` dan deskripsinya tetap ada. `tooltip="false"` mengembalikan `title` native, dan `title` yang ditulis pada elemen menjadi teks tooltip.
+- Periksa saat memperbarui: (1) tes atau snapshot yang memeriksa `title=` pada `<ds-icon-button>` harus memeriksa `data-ds-tooltip`; (2) halaman yang tidak memuat `ds.js` tidak lagi menampilkan label saat hover (`aria-label` tetap ada), jadi tambahkan `ds.js` atau set `tooltip="false"`; (3) class tone pada icon button standard dan outlined kini mengubah warna.
 
 ### Ditambahkan
 
 - `tooltip`, `tooltip-placement`, dan `tooltip-kbd` pada `<ds-icon-button>`.
 - `tone="primary"` pada `<ds-icon-button>` dan `<ds-button>`; menghasilkan `btn-primary` (sebelumnya tidak menghasilkan class apa pun).
 - `<ds-row-actions label="…">` merender `div.ds-row-actions` dengan `role="group"` dan label sebagai namanya. [Table](./table.md#aksi-baris) dan [Data table](./data-table.md) mendokumentasikan pola aksi baris: icon button kecil dengan tone dan tooltip, paling banyak 3 atau 4, menu untuk sisanya, aksi POST di dalam `form`.
-- `NavItem.Key` (opsional, parameter terakhir): `_DsSidebarNav` menulisnya sebagai `data-ds-nav-key` pada tautan, sehingga skrip bisa memperbarui badge langsung seperti jumlah alarm. Lihat [Sidebar](./sidebar.md#javascript).
+- `NavItem.Key` (opsional, parameter terakhir): `_DsSidebarNav` menulisnya sebagai `data-ds-nav-key` pada tautan, sehingga skrip bisa memperbarui badge langsung seperti jumlah alarm. Pemanggilan tetap terkompilasi tanpa perubahan dan konstruktor 2.0.x tetap ada, sehingga assembly yang dibangun terhadap 2.0.x tetap berjalan; dekonstruksi posisional `NavItem` kini memiliki 8 elemen. Lihat [Sidebar](./sidebar.md#javascript).
 - Contoh Razor punya kolom aksi dengan icon button.
 
 ### Diperbaiki

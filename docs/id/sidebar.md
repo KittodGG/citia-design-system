@@ -147,7 +147,7 @@ Grup membuka dan menutup dalam 200ms dan bisa diinterupsi di tengah jalan. Slot 
 <partial name="_DsSidebarNav" model="nav" />
 ```
 
-`NavItem` menerima `Badge`, `BadgeTone` (`primary` atau `error`), `Disabled`, dan `Key`. `Key` ditulis sebagai `data-ds-nav-key` pada tautan, sehingga skrip bisa menemukan item itu nanti, misalnya untuk menampilkan jumlah alarm secara langsung. Ia parameter terakhir dan opsional: pemanggilan yang sudah ada tetap terkompilasi tanpa perubahan. `NavActive.Matches(HttpContext, href)` menentukan `Active`.
+`NavItem` menerima `Badge`, `BadgeTone` (`primary` atau `error`), `Disabled`, dan `Key`. `Key` ditulis sebagai `data-ds-nav-key` pada tautan, sehingga skrip bisa menemukan item itu nanti, misalnya untuk menampilkan jumlah alarm secara langsung. Ia parameter terakhir dan opsional: pemanggilan yang sudah ada tetap terkompilasi tanpa perubahan, dan konstruktor 2.0.x tetap ada, sehingga assembly yang dibangun terhadap 2.0.x tetap berjalan. Dekonstruksi posisional (`var (label, href, icon, active, badge, tone, disabled) = item`) kini memiliki 8 elemen, jadi tambahkan key atau buang dengan `_`. `NavActive.Matches(HttpContext, href)` menentukan `Active`.
 
 ## JavaScript
 

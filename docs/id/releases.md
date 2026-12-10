@@ -19,7 +19,7 @@ Versi mengikuti SemVer, `mayor.minor.patch`.
 | Perubahan | Contoh | Yang perlu dilakukan aplikasi |
 | --- | --- | --- |
 | Patch | `2.0.1 → 2.0.2` | Tidak ada. Hanya perbaikan, markup tetap sama. |
-| Minor | `2.0.2 → 2.1.0` | Tidak ada. Komponen, atribut, atau token baru; markup lama tetap berfungsi. |
+| Minor | `2.0.2 → 2.1.0` | Tidak ada yang wajib. Komponen, atribut, atau token baru; rilis minor dapat mengubah tampilan atau perilaku markup lama, dan selalu dicantumkan di bagian Diubah pada changelog. |
 | Mayor | `2.1.0 → 3.0.0` | Ikuti panduan migrasi: ada token, class, atau tag helper yang dipakai aplikasi yang berubah. |
 
 Versi yang sudah terbit tidak pernah diganti atau dihapus. Perbaikan selalu datang sebagai versi baru.

@@ -147,7 +147,7 @@ Groups open and close in 200ms and can be interrupted mid-way. The search slot a
 <partial name="_DsSidebarNav" model="nav" />
 ```
 
-`NavItem` takes `Badge`, `BadgeTone` (`primary` or `error`), `Disabled` and `Key`. `Key` is written as `data-ds-nav-key` on the link, so script can find the item later, for example to show a live alarm count. It is the last, optional parameter: existing calls compile unchanged. `NavActive.Matches(HttpContext, href)` decides `Active`.
+`NavItem` takes `Badge`, `BadgeTone` (`primary` or `error`), `Disabled` and `Key`. `Key` is written as `data-ds-nav-key` on the link, so script can find the item later, for example to show a live alarm count. It is the last, optional parameter: existing calls compile unchanged, and the 2.0.x constructor is kept, so assemblies built against 2.0.x still run. Positional deconstruction (`var (label, href, icon, active, badge, tone, disabled) = item`) now has 8 elements, so add the key or discard it. `NavActive.Matches(HttpContext, href)` decides `Active`.
 
 ## JavaScript
 
