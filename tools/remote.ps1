@@ -34,7 +34,7 @@ function Invoke-Remote([string] $Command) {
     if ($script:BitviseProfile) {
         Assert-Bitvise
         # -exitZero: the remote exit code comes back as is (0 on success, 1000 + code otherwise).
-        & (Join-Path $script:BitviseDir 'sexec.exe') "-profile=$script:BitviseProfile" -q -exitZero "-cmd=$Command"
+        & (Join-Path $script:BitviseDir 'sexec.exe') "-profile=$script:BitviseProfile" -exitZero "-cmd=$Command"
     } else {
         & ssh -o BatchMode=yes $script:SshHost $Command
     }
@@ -45,7 +45,9 @@ function Send-RemoteFile([string] $Local, [string] $RemoteName) {
     $null = Get-RemoteName
     if ($script:BitviseProfile) {
         Assert-Bitvise
-        & (Join-Path $script:BitviseDir 'sftpc.exe') "-profile=$script:BitviseProfile" -q "-cmd=put `"$Local`" `"$RemoteName`" -o"
+        # sftpc wants embedded quotes written as \" inside -cmd; Windows PowerShell passes them through unchanged.
+        $put = '-cmd=put \"' + $Local + '\" \"' + $RemoteName + '\" -o'
+        & (Join-Path $script:BitviseDir 'sftpc.exe') "-profile=$script:BitviseProfile" $put
     } else {
         & scp -q -o BatchMode=yes $Local "$($script:SshHost):$RemoteName"
     }

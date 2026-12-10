@@ -92,6 +92,8 @@ Push-Location $root
 try { Exec $Dotnet @('run', 'tools/tokens.cs') } finally { Pop-Location }
 Exec $ps @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'css.ps1'), '-Target', 'ds')
 if (-not $SkipGitHub) {
+    # Regenerated files are written with LF; refresh the index so a line-ending-only rewrite does not count as a change.
+    Invoke-Git @('update-index', '-q', '--refresh') | Out-Null
     $changed = Invoke-Git @('status', '--porcelain')
     if ($changed) { throw "Regenerating tokens or ds.css changed committed files. Commit them and run again:`n$($changed -join "`n")" }
 }
