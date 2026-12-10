@@ -141,12 +141,13 @@ Groups open and close in 200ms and can be interrupted mid-way. The search slot a
         Groups: [new NavGroup("work", "Work", [
             new NavItem("Projects", "/projects", "folder", Badge: "24"),
             new NavItem("Invoices", "/invoices", "receipt", Badge: "3", BadgeTone: "error"),
-            new NavItem("Reports", "/reports", "bar-chart", Disabled: true)])]);
+            new NavItem("Reports", "/reports", "bar-chart", Disabled: true),
+            new NavItem("Alarms", "/alarms", "bell", Key: "alarms")])]);
 }
 <partial name="_DsSidebarNav" model="nav" />
 ```
 
-`NavItem` takes `Badge`, `BadgeTone` (`primary` or `error`) and `Disabled`. `NavActive.Matches(HttpContext, href)` decides `Active`.
+`NavItem` takes `Badge`, `BadgeTone` (`primary` or `error`), `Disabled` and `Key`. `Key` is written as `data-ds-nav-key` on the link, so script can find the item later, for example to show a live alarm count. It is the last, optional parameter: existing calls compile unchanged. `NavActive.Matches(HttpContext, href)` decides `Active`.
 
 ## JavaScript
 
@@ -155,8 +156,35 @@ Groups open and close in 200ms and can be interrupted mid-way. The search slot a
 | `data-ds-nav-group="key"` | Group button; the key stores its open state. `data-ds-nav-active="true"` forces it open |
 | `data-ds-nav-scroll` | Remembers the scroll position of the list |
 | `data-ds-sidebar-collapse` | Toggles the icon rail |
+| `data-ds-nav-key="key"` | Written from `NavItem.Key` on the link; a stable hook for application script (the DS reads nothing from it) |
 
 Group markup is `button[aria-controls]` plus `.ds-nav-panel` (the panel opens through CSS). Older markup with `ul.ds-nav-sub[hidden]` still works without animation.
+
+A live badge: find the link by its key, set the `.ds-nav-badge` text and update `aria-label`, because the link is named by `aria-label` and the badge text alone is not announced. Keep the server-rendered `Badge` for the first paint so the count does not jump in.
+
+```js
+// Alarm count from your own feed (SignalR, polling). The badge sits inside the link.
+function setNavCount(key, count, label) {
+  const link = document.querySelector(`[data-ds-nav-key="${key}"]`);
+  if (!link) return;
+  let badge = link.querySelector(".ds-nav-badge");
+  if (count === 0) {
+    badge?.remove();
+    link.setAttribute("aria-label", label);
+    return;
+  }
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "ds-nav-badge is-error";
+    link.append(badge);
+  }
+  badge.textContent = count > 99 ? "99+" : String(count);
+  link.setAttribute("aria-label", `${label}, ${count} active`);
+}
+setNavCount("alarms", 3, "Alarms");
+```
+
+Do not announce each change from the sidebar. When a new alarm needs attention at once, show a [toast](./toast.md) or a [banner](./banner.md).
 
 ## Tokens
 

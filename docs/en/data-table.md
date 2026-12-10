@@ -218,6 +218,43 @@ The demo filters the 8 rows in the browser (`data-ds-table-search`, `data-ds-fil
 </div>
 ```
 
+Row actions follow the [table](./table.md) pattern: up to 3 or 4 small icon buttons with tooltips. With more actions, show the 1 or 2 most used as icons and put the rest in a menu behind `more`.
+
+```html preview title="Row actions: two icons and a menu"
+<div class="ds-data-table">
+  <table class="ds-table">
+    <caption class="ds-visually-hidden">Invoices</caption>
+    <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col" class="ds-num">Amount</th><th scope="col"><span class="ds-visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+        <tr>
+          <td data-label="Invoice"><a class="ds-link-ref" href="#">INV-2026-0418</a></td>
+          <td data-label="Customer">Kintara Studio</td>
+          <td data-label="Amount" class="ds-num">4,280.00<span class="ds-unit">USD</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Actions for INV-2026-0418">
+              <a class="ds-icon-button is-sm" href="#" aria-label="View INV-2026-0418" data-ds-tooltip="View INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Edit INV-2026-0418" data-ds-tooltip="Edit INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <button type="button" class="ds-icon-button is-sm" aria-haspopup="menu" popovertarget="dt-ra-0418" aria-label="More actions for INV-2026-0418" data-ds-tooltip="More actions for INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-more"></use></svg></button><div id="dt-ra-0418" popover class="ds-menu" role="menu" aria-label="More actions for INV-2026-0418" data-ds-align="end"><a href="#" role="menuitem" class="ds-menu__item"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-copy"></use></svg><span class="ds-menu__text">Duplicate</span></a><a href="#" role="menuitem" class="ds-menu__item"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-mail"></use></svg><span class="ds-menu__text">Send reminder</span></a><a href="#" role="menuitem" class="ds-menu__item is-danger"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg><span class="ds-menu__text">Delete</span></a></div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Invoice"><a class="ds-link-ref" href="#">INV-2026-0419</a></td>
+          <td data-label="Customer">Marquez Logistics</td>
+          <td data-label="Amount" class="ds-num">1,150.50<span class="ds-unit">USD</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Actions for INV-2026-0419">
+              <a class="ds-icon-button is-sm" href="#" aria-label="View INV-2026-0419" data-ds-tooltip="View INV-2026-0419" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Edit INV-2026-0419" data-ds-tooltip="Edit INV-2026-0419" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <button type="button" class="ds-icon-button is-sm" aria-haspopup="menu" popovertarget="dt-ra-0419" aria-label="More actions for INV-2026-0419" data-ds-tooltip="More actions for INV-2026-0419" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-more"></use></svg></button><div id="dt-ra-0419" popover class="ds-menu" role="menu" aria-label="More actions for INV-2026-0419" data-ds-align="end"><a href="#" role="menuitem" class="ds-menu__item"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-copy"></use></svg><span class="ds-menu__text">Duplicate</span></a><a href="#" role="menuitem" class="ds-menu__item"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-mail"></use></svg><span class="ds-menu__text">Send reminder</span></a><a href="#" role="menuitem" class="ds-menu__item is-danger"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg><span class="ds-menu__text">Delete</span></a></div>
+            </div>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+```
+
 ## States
 
 | State | Trigger | Appearance |
@@ -245,7 +282,7 @@ The demo filters the 8 rows in the browser (`data-ds-table-search`, `data-ds-fil
 - `.ds-table-progress` busy bar.
 - `.ds-table-toolbar.is-inline` with `.ds-search`, `.ds-chips`, `.ds-table-toolbar__spacer`, `.ds-table-toolbar__group`, `.ds-table-columns`, `.ds-density-toggle`.
 - `.ds-bulk-bar` with `.ds-bulk-bar__inner`, `.ds-bulk-bar__count`, `.ds-bulk-bar__actions`.
-- The table (`.ds-table`, `.ds-list-table` or `.ds-table-scroll`), `_DsSortHeader` headers, `.ds-pick` checkbox cells, `.ds-actions-cell` with a [dropdown menu](./dropdown-menu.md) (`popover`, so the table scroller never clips it) for row actions.
+- The table (`.ds-table`, `.ds-list-table` or `.ds-table-scroll`), `_DsSortHeader` headers, `.ds-pick` checkbox cells, `.ds-actions-cell` with `.ds-row-actions`: small [icon buttons](./icon-button.md) and, for the rest, a [dropdown menu](./dropdown-menu.md) (`popover`, so the table scroller never clips it).
 - `.ds-pager` (partial `_DsPager`) and `.ds-page-size` (partial `_DsPageSize`).
 
 ## Usage
@@ -256,6 +293,7 @@ The demo filters the 8 rows in the browser (`data-ds-table-search`, `data-ds-fil
 - Show the number of records and the range ("1–8 of 24 invoices"), never only "Page 1".
 - Keep sort, page and size in the query string so a reload, a shared link and Back all work.
 - Do not put row menus in `.ds-table-scroll`: its scroll container clips them. Use `.ds-table` or `.ds-list-table`, or a single "View" link in the last column.
+- Show at most 3 or 4 row action icons, toned by their effect (edit primary, delete error with a confirmation; see [Table](./table.md#row-actions)). Icon buttons work in every table kind, including `.ds-table-scroll`.
 - Do not clear the selection silently when the user searches: rows that leave the result leave the selection, and the count updates.
 
 ## Accessibility
@@ -319,6 +357,19 @@ The demo filters the 8 rows in the browser (`data-ds-table-search`, `data-ds-fil
 | `action` | Form action (default: the current URL) |
 
 The child content (your filters) goes between the search box and the tools.
+
+Row actions use `<ds-row-actions>` and `<ds-icon-button>`; the menu for the remaining actions is a [dropdown menu](./dropdown-menu.md).
+
+```cshtml
+<td class="ds-actions-cell">
+    <ds-row-actions label="@($"Actions for {invoice.Number}")">
+        <ds-icon-button icon="eye" label="@($"View {invoice.Number}")" size="sm" href="@Url.Page("Details", new { invoice.Id })" />
+        <ds-icon-button icon="pencil" label="@($"Edit {invoice.Number}")" tone="primary" size="sm" href="@Url.Page("Edit", new { invoice.Id })" />
+        <ds-icon-button icon="more" label="@($"More actions for {invoice.Number}")" size="sm" aria-haspopup="menu" popovertarget="@($"row-{invoice.Id}")" />
+        <div id="row-@invoice.Id" popover class="ds-menu" role="menu" aria-label="@($"More actions for {invoice.Number}")" data-ds-align="end">…</div>
+    </ds-row-actions>
+</td>
+```
 
 ### Server-side pattern
 

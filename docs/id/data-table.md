@@ -218,6 +218,43 @@ Demo ini memfilter 8 baris di browser (`data-ds-table-search`, `data-ds-filter-g
 </div>
 ```
 
+Aksi baris mengikuti pola [table](./table.md): paling banyak 3 atau 4 icon button kecil dengan tooltip. Bila aksinya lebih banyak, tampilkan 1 atau 2 yang paling sering dipakai sebagai ikon dan taruh sisanya di menu di balik `more`.
+
+```html preview title="Aksi baris: dua ikon dan satu menu"
+<div class="ds-data-table">
+  <table class="ds-table">
+    <caption class="ds-visually-hidden">Faktur</caption>
+    <thead><tr><th scope="col">Faktur</th><th scope="col">Pelanggan</th><th scope="col" class="ds-num">Jumlah</th><th scope="col"><span class="ds-visually-hidden">Aksi</span></th></tr></thead>
+    <tbody>
+        <tr>
+          <td data-label="Faktur"><a class="ds-link-ref" href="#">INV-2026-0418</a></td>
+          <td data-label="Pelanggan">Kintara Studio</td>
+          <td data-label="Jumlah" class="ds-num">4.280,00<span class="ds-unit">USD</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Aksi untuk INV-2026-0418">
+              <a class="ds-icon-button is-sm" href="#" aria-label="Lihat INV-2026-0418" data-ds-tooltip="Lihat INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Ubah INV-2026-0418" data-ds-tooltip="Ubah INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <button type="button" class="ds-icon-button is-sm" aria-haspopup="menu" popovertarget="dt-ra-0418" aria-label="Aksi lain untuk INV-2026-0418" data-ds-tooltip="Aksi lain untuk INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-more"></use></svg></button><div id="dt-ra-0418" popover class="ds-menu" role="menu" aria-label="Aksi lain untuk INV-2026-0418" data-ds-align="end"><a href="#" role="menuitem" class="ds-menu__item"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-copy"></use></svg><span class="ds-menu__text">Duplikat</span></a><a href="#" role="menuitem" class="ds-menu__item"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-mail"></use></svg><span class="ds-menu__text">Kirim pengingat</span></a><a href="#" role="menuitem" class="ds-menu__item is-danger"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg><span class="ds-menu__text">Hapus</span></a></div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Faktur"><a class="ds-link-ref" href="#">INV-2026-0419</a></td>
+          <td data-label="Pelanggan">Marquez Logistics</td>
+          <td data-label="Jumlah" class="ds-num">1.150,50<span class="ds-unit">USD</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Aksi untuk INV-2026-0419">
+              <a class="ds-icon-button is-sm" href="#" aria-label="Lihat INV-2026-0419" data-ds-tooltip="Lihat INV-2026-0419" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Ubah INV-2026-0419" data-ds-tooltip="Ubah INV-2026-0419" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <button type="button" class="ds-icon-button is-sm" aria-haspopup="menu" popovertarget="dt-ra-0419" aria-label="Aksi lain untuk INV-2026-0419" data-ds-tooltip="Aksi lain untuk INV-2026-0419" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-more"></use></svg></button><div id="dt-ra-0419" popover class="ds-menu" role="menu" aria-label="Aksi lain untuk INV-2026-0419" data-ds-align="end"><a href="#" role="menuitem" class="ds-menu__item"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-copy"></use></svg><span class="ds-menu__text">Duplikat</span></a><a href="#" role="menuitem" class="ds-menu__item"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-mail"></use></svg><span class="ds-menu__text">Kirim pengingat</span></a><a href="#" role="menuitem" class="ds-menu__item is-danger"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg><span class="ds-menu__text">Hapus</span></a></div>
+            </div>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+```
+
 ## State
 
 | State | Pemicu | Tampilan |
@@ -245,7 +282,7 @@ Demo ini memfilter 8 baris di browser (`data-ds-table-search`, `data-ds-filter-g
 - `.ds-table-progress` bilah sibuk.
 - `.ds-table-toolbar.is-inline` dengan `.ds-search`, `.ds-chips`, `.ds-table-toolbar__spacer`, `.ds-table-toolbar__group`, `.ds-table-columns`, `.ds-density-toggle`.
 - `.ds-bulk-bar` dengan `.ds-bulk-bar__inner`, `.ds-bulk-bar__count`, `.ds-bulk-bar__actions`.
-- Tabelnya (`.ds-table`, `.ds-list-table`, atau `.ds-table-scroll`), kepala `_DsSortHeader`, sel kotak centang `.ds-pick`, `.ds-actions-cell` dengan [dropdown menu](./dropdown-menu.md) (`popover`, sehingga tidak terpotong oleh scroll tabel) untuk aksi baris.
+- Tabelnya (`.ds-table`, `.ds-list-table`, atau `.ds-table-scroll`), kepala `_DsSortHeader`, sel kotak centang `.ds-pick`, `.ds-actions-cell` dengan `.ds-row-actions`: [icon button](./icon-button.md) kecil dan, untuk sisanya, [dropdown menu](./dropdown-menu.md) (`popover`, sehingga tidak terpotong oleh scroll tabel).
 - `.ds-pager` (partial `_DsPager`) dan `.ds-page-size` (partial `_DsPageSize`).
 
 ## Penggunaan
@@ -256,6 +293,7 @@ Demo ini memfilter 8 baris di browser (`data-ds-table-search`, `data-ds-filter-g
 - Tampilkan jumlah data dan rentangnya ("1–8 dari 24 faktur"), jangan hanya "Halaman 1".
 - Simpan urutan, halaman, dan ukuran di query string agar muat ulang, tautan yang dibagikan, dan tombol Kembali tetap bekerja.
 - Jangan menaruh menu baris di `.ds-table-scroll`: wadah scroll-nya memotongnya. Pakai `.ds-table` atau `.ds-list-table`, atau satu tautan "Lihat" di kolom terakhir.
+- Tampilkan paling banyak 3 atau 4 ikon aksi baris, dengan tone menurut akibatnya (ubah primary, hapus error dengan konfirmasi; lihat [Table](./table.md#aksi-baris)). Icon button bekerja di setiap jenis tabel, termasuk `.ds-table-scroll`.
 - Jangan menghapus pilihan secara diam-diam saat pengguna mencari: baris yang keluar dari hasil keluar dari pilihan, dan jumlahnya diperbarui.
 
 ## Aksesibilitas
@@ -319,6 +357,19 @@ Demo ini memfilter 8 baris di browser (`data-ds-table-search`, `data-ds-filter-g
 | `action` | Action form (bawaan: URL saat ini) |
 
 Isi tag (filter Anda) berada di antara kotak pencarian dan alat-alatnya.
+
+Aksi baris memakai `<ds-row-actions>` dan `<ds-icon-button>`; menu untuk aksi sisanya adalah [dropdown menu](./dropdown-menu.md).
+
+```cshtml
+<td class="ds-actions-cell">
+    <ds-row-actions label="@($"Aksi untuk {invoice.Number}")">
+        <ds-icon-button icon="eye" label="@($"Lihat {invoice.Number}")" size="sm" href="@Url.Page("Details", new { invoice.Id })" />
+        <ds-icon-button icon="pencil" label="@($"Ubah {invoice.Number}")" tone="primary" size="sm" href="@Url.Page("Edit", new { invoice.Id })" />
+        <ds-icon-button icon="more" label="@($"Aksi lain untuk {invoice.Number}")" size="sm" aria-haspopup="menu" popovertarget="@($"row-{invoice.Id}")" />
+        <div id="row-@invoice.Id" popover class="ds-menu" role="menu" aria-label="@($"Aksi lain untuk {invoice.Number}")" data-ds-align="end">…</div>
+    </ds-row-actions>
+</td>
+```
 
 ### Pola server-side
 

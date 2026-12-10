@@ -60,6 +60,21 @@ Kontrol nonaktif. Tombol `disabled` tidak menerima event pointer atau fokus, jad
 </div>
 ```
 
+### Icon button
+
+[Icon button](./icon-button.md) sudah punya nama di `aria-label`. Beri tooltip teks yang sama dan tambahkan `data-ds-tooltip-named`: skrip lalu tidak menambahkan `aria-describedby`, sehingga screen reader tidak membacakan nama dua kali. `<ds-icon-button>` merender markup ini dari `label` dan tidak menulis `title` native; `tooltip="false"` mengembalikan `title`.
+
+```html preview title="Icon button dengan tooltip"
+<div class="ds-actions is-start" role="group" aria-label="Aksi untuk INV-2026-0418">
+  <button type="button" class="ds-icon-button is-sm" aria-label="Lihat faktur INV-2026-0418" data-ds-tooltip="Lihat faktur INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></button>
+  <button type="button" class="ds-icon-button is-sm btn-primary" aria-label="Ubah faktur INV-2026-0418" data-ds-tooltip="Ubah faktur INV-2026-0418" data-ds-tooltip-named data-ds-tooltip-kbd="E"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></button>
+  <button type="button" class="ds-icon-button is-sm btn-warning" aria-label="Arsipkan faktur INV-2026-0418" data-ds-tooltip="Arsipkan faktur INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-archive"></use></svg></button>
+  <button type="button" class="ds-icon-button is-sm btn-error" aria-label="Hapus faktur INV-2026-0418" data-ds-tooltip="Hapus faktur INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg></button>
+</div>
+```
+
+Bergerak di sepanjang baris menampilkan setiap tooltip langsung, tanpa gerak. Tooltip tidak pernah terbuka di layar sentuh, jadi ikonnya harus yang dikenal orang.
+
 ## State
 
 | State | Pemicu | Tampilan |
@@ -85,7 +100,7 @@ Kontrol nonaktif. Tombol `disabled` tidak menerima event pointer atau fokus, jad
 ## Penggunaan
 
 - Tooltip polos di bawah 80 karakter, satu atau dua baris. Tooltip kaya punya judul sampai 30 karakter dan teks sampai 120.
-- Pakai tooltip untuk menamai tombol yang hanya berisi ikon. Skrip menyalin teksnya ke `aria-label` bila kontrol belum punya nama, sehingga nama tersedia bagi teknologi bantu.
+- Pakai tooltip untuk menamai tombol yang hanya berisi ikon. Skrip menyalin teksnya ke `aria-label` bila kontrol belum punya nama, sehingga nama tersedia bagi teknologi bantu. Bila kontrol sudah punya `aria-label` sendiri, pakai teks yang sama dan tambahkan `data-ds-tooltip-named`.
 - Tampilkan pintasan dengan `data-ds-tooltip-kbd`, bukan di dalam kalimat.
 - Jangan taruh tautan, tombol atau field di tooltip. Pakai [popover](./popover.md).
 - Jangan mengandalkan tooltip di perangkat sentuh. Taruh informasi di layar atau di balik kontrol yang terlihat.
@@ -94,7 +109,7 @@ Kontrol nonaktif. Tombol `disabled` tidak menerima event pointer atau fokus, jad
 
 ## Aksesibilitas
 
-- Pola: WAI-ARIA tooltip. Tooltip punya `role="tooltip"` dan pemicu menunjuknya dengan `aria-describedby`. Kontrol tanpa nama aksesibel menerima `aria-label` dari teks tooltip (dan tanpa `aria-describedby`, agar tidak terbaca dua kali).
+- Pola: WAI-ARIA tooltip. Tooltip punya `role="tooltip"` dan pemicu menunjuknya dengan `aria-describedby`. Kontrol tanpa nama aksesibel menerima `aria-label` dari teks tooltip (dan tanpa `aria-describedby`, agar tidak terbaca dua kali). `data-ds-tooltip-named` pada pemicu memberi efek yang sama untuk kontrol yang sudah bernama, misalnya icon button dengan `aria-label`.
 - Tooltip tampil saat fokus keyboard tanpa jeda. Elemen yang tidak bisa difokus secara bawaan mendapat `tabindex="0"` agar pengguna keyboard dapat menjangkau tooltipnya.
 - WCAG 1.4.13: dapat ditutup (Escape menutupnya tanpa memindahkan fokus), dapat di-hover (pointer boleh masuk) dan persisten (bertahan sampai pointer atau fokus pergi, atau Escape).
 - Tooltip polos adalah permukaan terbalik (latar neutral, teks neutral-content) sehingga minimal 7:1 di kedua tema. Tooltip kaya memakai permukaan dan teks normal.
@@ -125,7 +140,7 @@ Kontrol nonaktif. Tombol `disabled` tidak menerima event pointer atau fokus, jad
 | `ds-tooltip-kbd` | Pintasan setelah teks |
 | `ds-tooltip-delay` | Jeda hover dalam ms |
 
-Elemen `<ds-tooltip text="…">` merender `span.ds-tooltip-wrap` yang bisa difokus untuk kontrol nonaktif.
+Elemen `<ds-tooltip text="…">` merender `span.ds-tooltip-wrap` yang bisa difokus untuk kontrol nonaktif. `<ds-icon-button>` memasang tooltipnya sendiri dari `label` (dengan `tooltip-placement` dan `tooltip-kbd`), jadi tidak perlu atribut `ds-tooltip`; lihat [Icon button](./icon-button.md#razor).
 
 ## JavaScript
 
@@ -137,6 +152,7 @@ Elemen `<ds-tooltip text="…">` merender `span.ds-tooltip-wrap` yang bisa difok
 | `data-ds-tooltip-placement` | `top` (bawaan), `bottom`, `left`, `right`, opsional `-start` atau `-end` |
 | `data-ds-tooltip-delay="0"` | Jeda hover dalam ms (bawaan 500) |
 | `data-ds-tooltip-overflow` | Menampilkan teks elemen hanya bila terpotong |
+| `data-ds-tooltip-named` | Pemicu sudah punya nama (`aria-label`): `aria-describedby` tidak ditambahkan |
 
 `DS.tooltip.show(element)` dan `DS.tooltip.hide()` untuk kode. Isi dibaca saat tooltip dibuka, jadi mengubah atribut memperbaruinya.
 

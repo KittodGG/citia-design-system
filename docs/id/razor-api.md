@@ -17,13 +17,13 @@ Hasil render nyata API ini ada di halaman [Contoh Razor](./razor-demo.md). Names
 
 ## Tag helper
 
-Ada 99 tag helper. Nama elemen berbentuk `ds-<komponen>`, atribut memakai kebab-case, dan teks selalu di-encode. Setiap elemen dicantumkan satu kali, dikelompokkan seperti halaman komponen; kolom pertama menaut ke halaman komponennya.
+Ada 100 tag helper. Nama elemen berbentuk `ds-<komponen>`, atribut memakai kebab-case, dan teks selalu di-encode. Setiap elemen dicantumkan satu kali, dikelompokkan seperti halaman komponen; kolom pertama menaut ke halaman komponennya.
 
 Cara membaca kolom atribut:
 
 - Atribut bertipe `string` kecuali tipenya ditulis dalam tanda kurung, misalnya (`int`, `3`) atau (`Tone`, `Info`). Nilai bawaan tanpa tipe adalah nilai bawaan `string`, misalnya (`secondary`).
 - `Flag:` memuat atribut `bool` yang mati secara bawaan. Tulis namanya saja untuk menyalakan (`dismissible`). Atribut yang nilai bawaannya menyala, seperti `show-toggle`, ditulis dengan tipenya, dan Anda menulis `name="false"` untuk mematikannya.
-- Atribut `Tone` menerima enum `Tone` (`Neutral`, `Primary`, `Info`, `Success`, `Warning`, `Error`). Atribut `tone` pada `ds-button`, `ds-icon-button`, dan `ds-link` bertipe string.
+- Atribut `Tone` menerima enum `Tone` (`Neutral`, `Primary`, `Info`, `Success`, `Warning`, `Error`). Atribut `tone` pada `ds-button`, `ds-icon-button`, dan `ds-link` bertipe string; pada kedua button ia menghasilkan class `btn-*` (`primary`, `info`, `success`, `warning`, `danger`, `neutral`, `accent`), tidak pernah `is-success`, yang merupakan kilasan berhasil.
 - `(wajib)` menandai atribut yang dibutuhkan output. Tag helper tidak memvalidasinya; hanya `name` pada `ds-icon` yang melempar galat bila ikonnya tidak dikenal.
 - `asp-for` menerima model expression (`ModelExpression`) dan menyediakan name, id, value, dan status validasi.
 - Atribut yang tidak tercantum (`data-*`, `aria-*`, `id`, `class`, `style`) tetap berada pada elemen output. Pengecualian dicatat di bawah tabel.
@@ -34,7 +34,8 @@ Cara membaca kolom atribut:
 | Elemen | Atribut | Hasil |
 | --- | --- | --- |
 | [`<ds-button>`](./button.md) | `variant` (`secondary`), `tone`, `size` (`md`), `icon`, `icon-end`, `loading-label`, `disabled-reason`, `href`, `type` (`button`), `pressed` (`bool?`). Flag: `icon-only`, `loading`, `full-width`, `selected`, `disabled`, `external` | `button.btn`; `a.btn` bila `href` diisi |
-| [`<ds-icon-button />`](./icon-button.md) | `icon`, `label` (wajib), `variant` (`standard`), `tone`, `size` (`md`), `badge`, `disabled-reason`, `href`, `type` (`button`), `pressed` (`bool?`). Flag: `round`, `badge-dot`, `loading`, `disabled` | `button.ds-icon-button`; `a` bila `href` diisi |
+| [`<ds-icon-button />`](./icon-button.md) | `icon`, `label` (wajib), `variant` (`standard`), `tone`, `size` (`md`), `badge`, `disabled-reason`, `href`, `type` (`button`), `pressed` (`bool?`), `tooltip` (`bool`, `true`), `tooltip-placement`, `tooltip-kbd`. Flag: `round`, `badge-dot`, `loading`, `disabled` | `button.ds-icon-button` dengan `aria-label`, `data-ds-tooltip`, dan `data-ds-tooltip-named` (tanpa `title`; `tooltip="false"` menulis `title`); `a` bila `href` diisi |
+| [`<ds-row-actions>`](./table.md#aksi-baris) | `label` | `div.ds-row-actions[role=group]` yang dinamai oleh `label`, untuk `td.ds-actions-cell` |
 | [`<ds-toggle>`](./toggle.md) | `icon`, `label`, `variant` (`ghost`), `size` (`md`), `disabled-reason`. Flag: `pressed`, `disabled`, `loading` | `button.ds-toggle` dengan `aria-pressed` |
 | [`<ds-toggle-group>`](./toggle-group.md) | `type` (`single`), `label` (wajib), `name`, `value`, `size` (`md`), `variant` (`outlined`). Flag: `spaced`, `vertical`, `deselectable` | `div.ds-toggle-group` |
 | [`<ds-toggle-item>`](./toggle-group.md) | `value`, `icon`, `label`, `disabled-reason`. Flag: `selected`, `disabled`. Anak dari `ds-toggle-group` | `button.ds-toggle` di dalam grup |
@@ -43,7 +44,11 @@ Cara membaca kolom atribut:
 
 ```cshtml
 <ds-button variant="primary" icon="send" loading-label="Mengirim…" type="submit">Kirim faktur</ds-button>
-<ds-icon-button icon="trash" label="Hapus faktur INV-2026-0418" variant="tonal" />
+<ds-icon-button icon="trash" label="Hapus faktur INV-2026-0418" variant="tonal" tone="danger" />
+<ds-row-actions label="Aksi untuk INV-2026-0418">
+    <ds-icon-button icon="pencil" label="Ubah INV-2026-0418" tone="primary" size="sm" href="/invoices/418/edit" />
+    <ds-icon-button icon="search" label="Cari di faktur" size="sm" tooltip-kbd="Ctrl K" tooltip-placement="bottom" />
+</ds-row-actions>
 <ds-toggle-group type="single" label="Tampilan" name="view" value="list">
     <ds-toggle-item value="list" icon="list">Daftar</ds-toggle-item>
     <ds-toggle-item value="grid" icon="layout-grid">Kisi</ds-toggle-item>
@@ -369,7 +374,7 @@ public async Task OnGetAsync(string? q, string? sort, string? direction, int pag
 
 | Tipe | Keterangan |
 | --- | --- |
-| `record NavItem(Label, Href, Icon, Active = false, Badge = null, BadgeTone = null, Disabled = false)` | Tautan sidebar; `Badge` adalah angka atau kata pendek, `BadgeTone` adalah `primary` atau `error`, `Disabled` menghasilkan `aria-disabled` tanpa tujuan tautan |
+| `record NavItem(Label, Href, Icon, Active = false, Badge = null, BadgeTone = null, Disabled = false, Key = null)` | Tautan sidebar; `Badge` adalah angka atau kata pendek, `BadgeTone` adalah `primary` atau `error`, `Disabled` menghasilkan `aria-disabled` tanpa tujuan tautan, `Key` menghasilkan `data-ds-nav-key` untuk skrip (badge langsung) |
 | `record NavGroup(Key, Label, Items, DefaultOpen = true)` | Grup; `HasActive` memaksanya terbuka; `Key` menyimpan status buka |
 | `record NavModel(Top, Groups, Bottom = null, Label = null)` | Model `_DsSidebarNav`: item tanpa grup, grup, lalu item penutup; `Label` bawaan adalah "Navigasi utama" yang dilokalkan |
 | `NavActive.Matches(HttpContext, href, exact = false)` | True bila path sama dengan atau di bawah `href` |

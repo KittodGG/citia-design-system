@@ -141,12 +141,13 @@ Grup membuka dan menutup dalam 200ms dan bisa diinterupsi di tengah jalan. Slot 
         Groups: [new NavGroup("work", "Pekerjaan", [
             new NavItem("Proyek", "/projects", "folder", Badge: "24"),
             new NavItem("Faktur", "/invoices", "receipt", Badge: "3", BadgeTone: "error"),
-            new NavItem("Laporan", "/reports", "bar-chart", Disabled: true)])]);
+            new NavItem("Laporan", "/reports", "bar-chart", Disabled: true),
+            new NavItem("Alarm", "/alarms", "bell", Key: "alarms")])]);
 }
 <partial name="_DsSidebarNav" model="nav" />
 ```
 
-`NavItem` menerima `Badge`, `BadgeTone` (`primary` atau `error`), dan `Disabled`. `NavActive.Matches(HttpContext, href)` menentukan `Active`.
+`NavItem` menerima `Badge`, `BadgeTone` (`primary` atau `error`), `Disabled`, dan `Key`. `Key` ditulis sebagai `data-ds-nav-key` pada tautan, sehingga skrip bisa menemukan item itu nanti, misalnya untuk menampilkan jumlah alarm secara langsung. Ia parameter terakhir dan opsional: pemanggilan yang sudah ada tetap terkompilasi tanpa perubahan. `NavActive.Matches(HttpContext, href)` menentukan `Active`.
 
 ## JavaScript
 
@@ -155,8 +156,35 @@ Grup membuka dan menutup dalam 200ms dan bisa diinterupsi di tengah jalan. Slot 
 | `data-ds-nav-group="key"` | Tombol grup; key menyimpan status bukanya. `data-ds-nav-active="true"` memaksanya terbuka |
 | `data-ds-nav-scroll` | Mengingat posisi gulir daftar |
 | `data-ds-sidebar-collapse` | Mengalihkan icon rail |
+| `data-ds-nav-key="key"` | Ditulis dari `NavItem.Key` pada tautan; kait yang stabil untuk skrip aplikasi (DS tidak membaca apa pun darinya) |
 
 Markup grup adalah `button[aria-controls]` ditambah `.ds-nav-panel` (panel dibuka lewat CSS). Markup lama dengan `ul.ds-nav-sub[hidden]` tetap berfungsi tanpa animasi.
+
+Badge langsung: cari tautan lewat key-nya, ubah teks `.ds-nav-badge`, dan perbarui `aria-label`, karena tautan dinamai oleh `aria-label` sehingga teks badge saja tidak dibacakan. Pertahankan `Badge` dari server untuk tampilan pertama agar angkanya tidak muncul mendadak.
+
+```js
+// Jumlah alarm dari sumber Anda sendiri (SignalR, polling). Badge berada di dalam tautan.
+function setNavCount(key, count, label) {
+  const link = document.querySelector(`[data-ds-nav-key="${key}"]`);
+  if (!link) return;
+  let badge = link.querySelector(".ds-nav-badge");
+  if (count === 0) {
+    badge?.remove();
+    link.setAttribute("aria-label", label);
+    return;
+  }
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "ds-nav-badge is-error";
+    link.append(badge);
+  }
+  badge.textContent = count > 99 ? "99+" : String(count);
+  link.setAttribute("aria-label", `${label}, ${count} aktif`);
+}
+setNavCount("alarms", 3, "Alarm");
+```
+
+Jangan mengumumkan setiap perubahan dari sidebar. Bila alarm baru perlu segera diperhatikan, tampilkan [toast](./toast.md) atau [banner](./banner.md).
 
 ## Tokens
 

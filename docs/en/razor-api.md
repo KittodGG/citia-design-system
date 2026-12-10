@@ -17,13 +17,13 @@ The real rendering of these APIs is on the [Razor demo](./razor-demo.md) page. N
 
 ## Tag helpers
 
-There are 99 tag helpers. Element names are `ds-<component>`, attributes are kebab-case, and text is always encoded. Every element is listed once, grouped like the component pages; the first column links the page of the component.
+There are 100 tag helpers. Element names are `ds-<component>`, attributes are kebab-case, and text is always encoded. Every element is listed once, grouped like the component pages; the first column links the page of the component.
 
 How to read the attribute columns:
 
 - An attribute is a `string` unless a type is given in parentheses, for example (`int`, `3`) or (`Tone`, `Info`). A bare default is a `string` default, for example (`secondary`).
 - `Flags:` lists `bool` attributes that are off by default. Write the name alone to turn one on (`dismissible`). Attributes whose default is on, such as `show-toggle`, are listed with their type, and you write `name="false"` to turn them off.
-- `Tone` attributes take the `Tone` enum (`Neutral`, `Primary`, `Info`, `Success`, `Warning`, `Error`). The `tone` of `ds-button`, `ds-icon-button` and `ds-link` is a string instead.
+- `Tone` attributes take the `Tone` enum (`Neutral`, `Primary`, `Info`, `Success`, `Warning`, `Error`). The `tone` of `ds-button`, `ds-icon-button` and `ds-link` is a string instead; on the two buttons it renders a `btn-*` class (`primary`, `info`, `success`, `warning`, `danger`, `neutral`, `accent`), never `is-success`, which is the success flash.
 - `(required)` marks an attribute the output needs. The tag helper does not validate it; only an unknown `ds-icon` `name` throws.
 - `asp-for` takes a model expression (`ModelExpression`) and supplies name, id, value and validation state.
 - Attributes that are not listed (`data-*`, `aria-*`, `id`, `class`, `style`) stay on the output element. Exceptions are noted under the tables.
@@ -34,7 +34,8 @@ How to read the attribute columns:
 | Element | Attributes | Renders |
 | --- | --- | --- |
 | [`<ds-button>`](./button.md) | `variant` (`secondary`), `tone`, `size` (`md`), `icon`, `icon-end`, `loading-label`, `disabled-reason`, `href`, `type` (`button`), `pressed` (`bool?`). Flags: `icon-only`, `loading`, `full-width`, `selected`, `disabled`, `external` | `button.btn`; `a.btn` when `href` is set |
-| [`<ds-icon-button />`](./icon-button.md) | `icon`, `label` (required), `variant` (`standard`), `tone`, `size` (`md`), `badge`, `disabled-reason`, `href`, `type` (`button`), `pressed` (`bool?`). Flags: `round`, `badge-dot`, `loading`, `disabled` | `button.ds-icon-button`; `a` when `href` is set |
+| [`<ds-icon-button />`](./icon-button.md) | `icon`, `label` (required), `variant` (`standard`), `tone`, `size` (`md`), `badge`, `disabled-reason`, `href`, `type` (`button`), `pressed` (`bool?`), `tooltip` (`bool`, `true`), `tooltip-placement`, `tooltip-kbd`. Flags: `round`, `badge-dot`, `loading`, `disabled` | `button.ds-icon-button` with `aria-label`, `data-ds-tooltip` and `data-ds-tooltip-named` (no `title`; `tooltip="false"` writes `title` instead); `a` when `href` is set |
+| [`<ds-row-actions>`](./table.md#row-actions) | `label` | `div.ds-row-actions[role=group]` named by `label`, for `td.ds-actions-cell` |
 | [`<ds-toggle>`](./toggle.md) | `icon`, `label`, `variant` (`ghost`), `size` (`md`), `disabled-reason`. Flags: `pressed`, `disabled`, `loading` | `button.ds-toggle` with `aria-pressed` |
 | [`<ds-toggle-group>`](./toggle-group.md) | `type` (`single`), `label` (required), `name`, `value`, `size` (`md`), `variant` (`outlined`). Flags: `spaced`, `vertical`, `deselectable` | `div.ds-toggle-group` |
 | [`<ds-toggle-item>`](./toggle-group.md) | `value`, `icon`, `label`, `disabled-reason`. Flags: `selected`, `disabled`. Child of `ds-toggle-group` | `button.ds-toggle` inside the group |
@@ -43,7 +44,11 @@ How to read the attribute columns:
 
 ```cshtml
 <ds-button variant="primary" icon="send" loading-label="Sending…" type="submit">Send invoice</ds-button>
-<ds-icon-button icon="trash" label="Delete invoice INV-2026-0418" variant="tonal" />
+<ds-icon-button icon="trash" label="Delete invoice INV-2026-0418" variant="tonal" tone="danger" />
+<ds-row-actions label="Actions for INV-2026-0418">
+    <ds-icon-button icon="pencil" label="Edit INV-2026-0418" tone="primary" size="sm" href="/invoices/418/edit" />
+    <ds-icon-button icon="search" label="Find in invoices" size="sm" tooltip-kbd="Ctrl K" tooltip-placement="bottom" />
+</ds-row-actions>
 <ds-toggle-group type="single" label="View" name="view" value="list">
     <ds-toggle-item value="list" icon="list">List</ds-toggle-item>
     <ds-toggle-item value="grid" icon="layout-grid">Grid</ds-toggle-item>
@@ -369,7 +374,7 @@ public async Task OnGetAsync(string? q, string? sort, string? direction, int pag
 
 | Type | Description |
 | --- | --- |
-| `record NavItem(Label, Href, Icon, Active = false, Badge = null, BadgeTone = null, Disabled = false)` | Sidebar link; `Badge` is a short count or word, `BadgeTone` is `primary` or `error`, `Disabled` renders `aria-disabled` without a link target |
+| `record NavItem(Label, Href, Icon, Active = false, Badge = null, BadgeTone = null, Disabled = false, Key = null)` | Sidebar link; `Badge` is a short count or word, `BadgeTone` is `primary` or `error`, `Disabled` renders `aria-disabled` without a link target, `Key` renders `data-ds-nav-key` for script (a live badge) |
 | `record NavGroup(Key, Label, Items, DefaultOpen = true)` | Group; `HasActive` forces it open; `Key` stores the open state |
 | `record NavModel(Top, Groups, Bottom = null, Label = null)` | Model of `_DsSidebarNav`: ungrouped items, groups, then trailing items; `Label` defaults to the localized "Main navigation" |
 | `NavActive.Matches(HttpContext, href, exact = false)` | True when the path equals or sits below `href` |

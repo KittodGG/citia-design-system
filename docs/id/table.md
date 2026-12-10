@@ -102,6 +102,60 @@ Table menyejajarkan data agar orang bisa memindai dan membandingkan nilai dalam 
 </div>
 ```
 
+Aksi baris berada di kolom terakhir sebagai icon button kecil, masing-masing dengan tone dan tooltip, di dalam `td.ds-actions-cell > .ds-row-actions`. Aksi yang mengubah data berupa `form` dengan satu tombol submit; aksi yang merusak bertanya dulu (`data-ds-confirm`).
+
+```html preview title="Aksi baris dengan icon button"
+<div class="ds-card">
+  <div class="ds-card-body is-flush">
+    <table class="ds-table">
+      <caption class="ds-visually-hidden">Pengguna</caption>
+      <thead><tr><th scope="col">Pengguna</th><th scope="col">Peran</th><th scope="col">Status</th><th scope="col"><span class="ds-visually-hidden">Aksi</span></th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="ds-main-cell"><div class="ds-cell-main"><span class="ds-avatar c0 is-round" aria-hidden="true">AL</span><div><div class="ds-cell-title">Ayu Lestari</div></div></div></td>
+          <td data-label="Peran">Admin keuangan</td>
+          <td data-label="Status"><span class="ds-pill is-success">Aktif</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Aksi untuk Ayu Lestari">
+              <a class="ds-icon-button is-sm" href="#" aria-label="Lihat Ayu Lestari" data-ds-tooltip="Lihat Ayu Lestari" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Ubah Ayu Lestari" data-ds-tooltip="Ubah Ayu Lestari" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <form method="post" action="/users/1042/reset-password"><button type="submit" class="ds-icon-button is-sm btn-warning" aria-label="Setel ulang kata sandi Ayu Lestari" data-ds-tooltip="Setel ulang kata sandi Ayu Lestari" data-ds-tooltip-named data-ds-confirm="Setel ulang kata sandi Ayu Lestari?" data-ds-confirm-text="Pengguna masuk dengan tautan sekali pakai yang dikirim lewat email." data-ds-confirm-label="Kirim tautan" data-ds-confirm-tone="primary"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-key"></use></svg></button></form>
+              <form method="post" action="/users/1042/disable"><button type="submit" class="ds-icon-button is-sm btn-error" aria-label="Nonaktifkan Ayu Lestari" data-ds-tooltip="Nonaktifkan Ayu Lestari" data-ds-tooltip-named data-ds-confirm="Nonaktifkan Ayu Lestari?" data-ds-confirm-text="Pengguna tidak bisa masuk lagi. Akun bisa diaktifkan kembali." data-ds-confirm-label="Nonaktifkan"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-ban"></use></svg></button></form>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="ds-main-cell"><div class="ds-cell-main"><span class="ds-avatar c3 is-round" aria-hidden="true">DO</span><div><div class="ds-cell-title">Daniel Okafor</div></div></div></td>
+          <td data-label="Peran">Pemimpin proyek</td>
+          <td data-label="Status"><span class="ds-pill is-neutral">Nonaktif</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Aksi untuk Daniel Okafor">
+              <a class="ds-icon-button is-sm" href="#" aria-label="Lihat Daniel Okafor" data-ds-tooltip="Lihat Daniel Okafor" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Ubah Daniel Okafor" data-ds-tooltip="Ubah Daniel Okafor" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <form method="post" action="/users/1043/enable"><button type="submit" class="ds-icon-button is-sm btn-success" aria-label="Aktifkan Daniel Okafor" data-ds-tooltip="Aktifkan Daniel Okafor" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-check-circle"></use></svg></button></form>
+              <form method="post" action="/users/1043/delete"><button type="submit" class="ds-icon-button is-sm btn-error" aria-label="Hapus Daniel Okafor" data-ds-tooltip="Hapus Daniel Okafor" data-ds-tooltip-named data-ds-confirm="Hapus Daniel Okafor?" data-ds-confirm-text="Akun dan 14 catatan auditnya dihapus. Tindakan ini tidak bisa dibatalkan." data-ds-confirm-label="Hapus"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg></button></form>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="ds-main-cell"><div class="ds-cell-main"><span class="ds-avatar c5 is-round" aria-hidden="true">MT</span><div><div class="ds-cell-title">Mei Tanaka</div></div></div></td>
+          <td data-label="Peran">Peninjau</td>
+          <td data-label="Status"><span class="ds-pill is-success">Aktif</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Aksi untuk Mei Tanaka">
+              <a class="ds-icon-button is-sm" href="#" aria-label="Lihat Mei Tanaka" data-ds-tooltip="Lihat Mei Tanaka" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Ubah Mei Tanaka" data-ds-tooltip="Ubah Mei Tanaka" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <form method="post" action="/users/1044/reset-password"><button type="submit" class="ds-icon-button is-sm btn-warning" aria-label="Setel ulang kata sandi Mei Tanaka" data-ds-tooltip="Setel ulang kata sandi Mei Tanaka" data-ds-tooltip-named data-ds-confirm="Setel ulang kata sandi Mei Tanaka?" data-ds-confirm-text="Pengguna masuk dengan tautan sekali pakai yang dikirim lewat email." data-ds-confirm-label="Kirim tautan" data-ds-confirm-tone="primary"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-key"></use></svg></button></form>
+              <form method="post" action="/users/1044/disable"><button type="submit" class="ds-icon-button is-sm btn-error" aria-label="Nonaktifkan Mei Tanaka" data-ds-tooltip="Nonaktifkan Mei Tanaka" data-ds-tooltip-named data-ds-confirm="Nonaktifkan Mei Tanaka?" data-ds-confirm-text="Pengguna tidak bisa masuk lagi. Akun bisa diaktifkan kembali." data-ds-confirm-label="Nonaktifkan"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-ban"></use></svg></button></form>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+```
+
 ```html preview title="Tabel lebar dengan kolom tersemat"
 <div class="ds-card">
   <p class="ds-table-hint" data-ds-scroll-hint>Geser tabel untuk melihat kolom lain. Nomor faktur tetap terlihat.</p>
@@ -222,6 +276,7 @@ Table menyejajarkan data agar orang bisa memindai dan membandingkan nilai dalam 
 - `caption` (dengan `small` untuk baris kedua), `thead th`, `tbody tr`, `tfoot`.
 - Modifier: `is-compact`, `is-comfortable`, `is-striped`; baris `is-selected`, `is-flagged`, `is-muted`, `is-clickable`, `ds-group-row`, `ds-detail-row`, `ds-tree-child`, `ds-tree-summary`, `ds-table-state`.
 - Sel: `.ds-num`, `.ds-unit`, `.ds-nowrap`, `.ds-cell-truncate`, `.ds-cell-muted`, `.ds-cell-main`, `.ds-cell-title`, `.ds-cell-sub`, `.ds-primary-cell`, `.ds-actions-cell`, `.ds-row-actions`, `.ds-pick`, `.ds-sort`, `.ds-cell-skeleton`.
+- Aksi baris: `td.ds-actions-cell` > `.ds-row-actions` (`role="group"`, `aria-label` berisi datanya) > `.ds-icon-button.is-sm` dengan tone dan `data-ds-tooltip`; `form` di sekitar setiap tombol POST.
 
 ## Penggunaan
 
@@ -234,6 +289,16 @@ Table menyejajarkan data agar orang bisa memindai dan membandingkan nilai dalam 
 - Jangan mengandalkan tepi berwarna saja untuk baris bertanda. Tulis alasannya di sebuah sel.
 - Jangan menampilkan lebih dari 7 kolom di `.ds-table`. Pindahkan sisanya ke baris detail atau tabel lebar.
 
+### Aksi baris
+
+- Taruh di kolom terakhir, `td.ds-actions-cell > .ds-row-actions`, dan beri sel kepalanya teks "Aksi" yang tersembunyi secara visual.
+- Pakai icon button kecil (`.ds-icon-button.is-sm`, 32px, area sentuh 44px di layar sentuh), masing-masing dengan tooltip dan nama yang menyebut datanya ("Ubah Ayu Lestari").
+- Tone menurut akibat: lihat, salin, dan pindahkan netral; ubah primary; detail dan riwayat info; berisiko tetapi bisa dibatalkan (arsipkan, tangguhkan, setel ulang) warning; aktifkan success; nonaktifkan dan hapus error, selalu dengan konfirmasi (`data-ds-confirm` atau [alert dialog](./alert-dialog.md)).
+- Tampilkan paling banyak 3 atau 4 ikon. Bila aksinya lebih banyak, pertahankan 1 atau 2 yang paling sering dipakai dan pindahkan sisanya ke [dropdown menu](./dropdown-menu.md) di balik tombol `more`, seperti di [data table](./data-table.md).
+- Jaga aksi yang sama dengan urutan yang sama di setiap baris. Hilangkan aksi yang tidak pernah berlaku untuk sebuah baris; pakai `aria-disabled` dengan alasan untuk aksi yang baru berlaku nanti ("Nonaktifkan proyek dulu").
+- Ubah data hanya dengan POST: `form` di sekitar satu tombol `type="submit"`, jangan pernah tautan.
+- Layar sentuh tidak menampilkan tooltip. Pakai ikon yang dikenal orang (mata, pensil, tempat sampah); nama yang bisa diakses tetap menamai setiap tombol untuk screen reader.
+
 ## Aksesibilitas
 
 - Pakai `table`, `th scope="col"`, dan `th scope="row"` (total) yang asli. Jangan memakai grid `div` untuk data.
@@ -241,6 +306,7 @@ Table menyejajarkan data agar orang bisa memindai dan membandingkan nilai dalam 
 - Kepala urut menyediakan `aria-sort`; tautan atau tombolnya menyebut aksi berikutnya di `title`.
 - Baris terpilih mengatur `aria-selected` dan kotak centang adalah kontrolnya; tepi 3px dan warna hanya tambahan.
 - Kotak centang baris dan toggle pohon punya nama yang menyebut datanya (`Pilih INV-2026-0421`).
+- Aksi baris berupa `role="group"` yang dinamai menurut datanya ("Aksi untuk Ayu Lestari"). Setiap icon button menyebut aksi dan datanya, karena pengguna screen reader sering menampilkan daftar tombol sebuah halaman tanpa konteks.
 - Wadah yang memuat memakai `aria-busy="true"`; baris kosong dan galat memakai teks biasa, baris galat dengan `role="alert"`.
 - Warna paksa: tepi baris terpilih menjadi border `Highlight`; batang skeleton mendapat border.
 - Gerak: membuka baris memudar dan bergeser 5px selama 160ms; menutup 140ms. Reduced motion menghapus gerakannya dan mempertahankan pudarnya.
@@ -272,6 +338,21 @@ Kepala urut dan pager adalah partial. Pengurutan dan paging berjalan di server, 
 ```
 
 `ListSort.Parse(sort, direction, allowedKeys, defaultKey)` memeriksa kunci terhadap daftar yang diizinkan, `PageSizes.Normalize(size)` membatasi ukuran halaman ke 10, 20, 50, atau 100, dan `QueryUrl.With(Request, ("page", "2"))` mempertahankan query lainnya. Lihat [data table](./data-table.md) untuk pola lengkapnya.
+
+Aksi baris: `<ds-row-actions label="…">` merender `div.ds-row-actions[role=group]` dengan label sebagai namanya, dan `<ds-icon-button>` merender setiap icon button beserta tooltipnya.
+
+```cshtml
+<td class="ds-actions-cell">
+    <ds-row-actions label="@($"Aksi untuk {user.Name}")">
+        <ds-icon-button icon="eye" label="@($"Lihat {user.Name}")" size="sm" href="@Url.Page("Details", new { user.Id })" />
+        <ds-icon-button icon="pencil" label="@($"Ubah {user.Name}")" tone="primary" size="sm" href="@Url.Page("Edit", new { user.Id })" />
+        <form method="post" asp-page-handler="Disable" asp-route-id="@user.Id">
+            <ds-icon-button icon="ban" label="@($"Nonaktifkan {user.Name}")" tone="danger" size="sm" type="submit"
+                            data-ds-confirm="@($"Nonaktifkan {user.Name}?")" data-ds-confirm-label="Nonaktifkan" />
+        </form>
+    </ds-row-actions>
+</td>
+```
 
 ## JavaScript
 

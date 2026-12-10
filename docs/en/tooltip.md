@@ -60,6 +60,21 @@ Disabled controls. A disabled button does not receive pointer or focus events, s
 </div>
 ```
 
+### Icon buttons
+
+An [icon button](./icon-button.md) already has its name in `aria-label`. Give the tooltip the same text and add `data-ds-tooltip-named`: the script then adds no `aria-describedby`, so a screen reader does not hear the name twice. `<ds-icon-button>` renders exactly this from `label` and leaves out the native `title`; `tooltip="false"` brings the `title` back.
+
+```html preview title="Icon buttons with tooltips"
+<div class="ds-actions is-start" role="group" aria-label="Actions for INV-2026-0418">
+  <button type="button" class="ds-icon-button is-sm" aria-label="View invoice INV-2026-0418" data-ds-tooltip="View invoice INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></button>
+  <button type="button" class="ds-icon-button is-sm btn-primary" aria-label="Edit invoice INV-2026-0418" data-ds-tooltip="Edit invoice INV-2026-0418" data-ds-tooltip-named data-ds-tooltip-kbd="E"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></button>
+  <button type="button" class="ds-icon-button is-sm btn-warning" aria-label="Archive invoice INV-2026-0418" data-ds-tooltip="Archive invoice INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-archive"></use></svg></button>
+  <button type="button" class="ds-icon-button is-sm btn-error" aria-label="Delete invoice INV-2026-0418" data-ds-tooltip="Delete invoice INV-2026-0418" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg></button>
+</div>
+```
+
+Moving along the row shows each tooltip at once, without motion. Tooltips never open on touch, so the glyphs must be ones people know.
+
 ## States
 
 | State | Trigger | Appearance |
@@ -85,7 +100,7 @@ Disabled controls. A disabled button does not receive pointer or focus events, s
 ## Usage
 
 - Keep plain tooltips under 80 characters, on one or two lines. A rich tooltip has a title of up to 30 characters and a text of up to 120.
-- Use a tooltip to name an icon-only button. The script copies the text into `aria-label` when the control has no name, so the name exists for assistive technology.
+- Use a tooltip to name an icon-only button. The script copies the text into `aria-label` when the control has no name, so the name exists for assistive technology. When the control has its own `aria-label`, use the same text and add `data-ds-tooltip-named`.
 - Show a shortcut with `data-ds-tooltip-kbd`, not in the sentence.
 - Do not put links, buttons or form fields in a tooltip. Use a [popover](./popover.md).
 - Do not rely on a tooltip on touch devices. Put the information on screen or behind a visible control.
@@ -94,7 +109,7 @@ Disabled controls. A disabled button does not receive pointer or focus events, s
 
 ## Accessibility
 
-- Pattern: WAI-ARIA tooltip. The tooltip has `role="tooltip"` and the trigger points to it with `aria-describedby`. A control with no accessible name receives `aria-label` from the tooltip text instead (and no `aria-describedby`, to avoid reading it twice).
+- Pattern: WAI-ARIA tooltip. The tooltip has `role="tooltip"` and the trigger points to it with `aria-describedby`. A control with no accessible name receives `aria-label` from the tooltip text instead (and no `aria-describedby`, to avoid reading it twice). `data-ds-tooltip-named` on the trigger has the same effect for a control that is already named, such as an icon button with `aria-label`.
 - A tooltip is shown on keyboard focus without a delay. Elements that are not natively focusable get `tabindex="0"` so keyboard users can reach the tooltip.
 - WCAG 1.4.13: dismissible (Escape closes it without moving focus), hoverable (the pointer can enter it) and persistent (it stays until the pointer or focus leaves, or Escape).
 - The plain tooltip is an inverted surface (neutral background, neutral content text) so it is at least 7:1 in both themes. The rich tooltip uses the normal surface and text.
@@ -125,7 +140,7 @@ Disabled controls. A disabled button does not receive pointer or focus events, s
 | `ds-tooltip-kbd` | A shortcut shown after the text |
 | `ds-tooltip-delay` | Hover delay in ms |
 
-The element `<ds-tooltip text="…">` renders a focusable `span.ds-tooltip-wrap` for disabled controls.
+The element `<ds-tooltip text="…">` renders a focusable `span.ds-tooltip-wrap` for disabled controls. `<ds-icon-button>` sets its own tooltip from `label` (with `tooltip-placement` and `tooltip-kbd`), so it needs no `ds-tooltip` attribute; see [Icon button](./icon-button.md#razor).
 
 ## JavaScript
 
@@ -137,6 +152,7 @@ The element `<ds-tooltip text="…">` renders a focusable `span.ds-tooltip-wrap`
 | `data-ds-tooltip-placement` | `top` (default), `bottom`, `left`, `right`, optional `-start` or `-end` |
 | `data-ds-tooltip-delay="0"` | Hover delay in ms (default 500) |
 | `data-ds-tooltip-overflow` | Shows the element's text only when it is truncated |
+| `data-ds-tooltip-named` | The trigger already has its name (`aria-label`): no `aria-describedby` is added |
 
 `DS.tooltip.show(element)` and `DS.tooltip.hide()` for code. Content is read when the tooltip opens, so changing the attribute updates it.
 

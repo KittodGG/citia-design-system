@@ -102,6 +102,60 @@ A table lines up records so people can scan and compare values in columns. Pick 
 </div>
 ```
 
+Row actions sit in the last column as small icon buttons with a tone and a tooltip each, inside `td.ds-actions-cell > .ds-row-actions`. Actions that change data are a `form` with one submit button; destructive ones ask first (`data-ds-confirm`).
+
+```html preview title="Row actions with icon buttons"
+<div class="ds-card">
+  <div class="ds-card-body is-flush">
+    <table class="ds-table">
+      <caption class="ds-visually-hidden">Users</caption>
+      <thead><tr><th scope="col">User</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col"><span class="ds-visually-hidden">Actions</span></th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="ds-main-cell"><div class="ds-cell-main"><span class="ds-avatar c0 is-round" aria-hidden="true">AL</span><div><div class="ds-cell-title">Ayu Lestari</div></div></div></td>
+          <td data-label="Role">Finance admin</td>
+          <td data-label="Status"><span class="ds-pill is-success">Active</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Actions for Ayu Lestari">
+              <a class="ds-icon-button is-sm" href="#" aria-label="View Ayu Lestari" data-ds-tooltip="View Ayu Lestari" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Edit Ayu Lestari" data-ds-tooltip="Edit Ayu Lestari" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <form method="post" action="/users/1042/reset-password"><button type="submit" class="ds-icon-button is-sm btn-warning" aria-label="Reset password of Ayu Lestari" data-ds-tooltip="Reset password of Ayu Lestari" data-ds-tooltip-named data-ds-confirm="Reset password of Ayu Lestari?" data-ds-confirm-text="The user signs in with a one-time link sent by email." data-ds-confirm-label="Send link" data-ds-confirm-tone="primary"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-key"></use></svg></button></form>
+              <form method="post" action="/users/1042/disable"><button type="submit" class="ds-icon-button is-sm btn-error" aria-label="Disable Ayu Lestari" data-ds-tooltip="Disable Ayu Lestari" data-ds-tooltip-named data-ds-confirm="Disable Ayu Lestari?" data-ds-confirm-text="The user can no longer sign in. You can enable the account again." data-ds-confirm-label="Disable"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-ban"></use></svg></button></form>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="ds-main-cell"><div class="ds-cell-main"><span class="ds-avatar c3 is-round" aria-hidden="true">DO</span><div><div class="ds-cell-title">Daniel Okafor</div></div></div></td>
+          <td data-label="Role">Project lead</td>
+          <td data-label="Status"><span class="ds-pill is-neutral">Disabled</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Actions for Daniel Okafor">
+              <a class="ds-icon-button is-sm" href="#" aria-label="View Daniel Okafor" data-ds-tooltip="View Daniel Okafor" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Edit Daniel Okafor" data-ds-tooltip="Edit Daniel Okafor" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <form method="post" action="/users/1043/enable"><button type="submit" class="ds-icon-button is-sm btn-success" aria-label="Enable Daniel Okafor" data-ds-tooltip="Enable Daniel Okafor" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-check-circle"></use></svg></button></form>
+              <form method="post" action="/users/1043/delete"><button type="submit" class="ds-icon-button is-sm btn-error" aria-label="Delete Daniel Okafor" data-ds-tooltip="Delete Daniel Okafor" data-ds-tooltip-named data-ds-confirm="Delete Daniel Okafor?" data-ds-confirm-text="The account and its 14 audit entries are removed. This cannot be undone." data-ds-confirm-label="Delete"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-trash"></use></svg></button></form>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="ds-main-cell"><div class="ds-cell-main"><span class="ds-avatar c5 is-round" aria-hidden="true">MT</span><div><div class="ds-cell-title">Mei Tanaka</div></div></div></td>
+          <td data-label="Role">Viewer</td>
+          <td data-label="Status"><span class="ds-pill is-success">Active</span></td>
+          <td class="ds-actions-cell">
+            <div class="ds-row-actions" role="group" aria-label="Actions for Mei Tanaka">
+              <a class="ds-icon-button is-sm" href="#" aria-label="View Mei Tanaka" data-ds-tooltip="View Mei Tanaka" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-eye"></use></svg></a>
+              <a class="ds-icon-button is-sm btn-primary" href="#" aria-label="Edit Mei Tanaka" data-ds-tooltip="Edit Mei Tanaka" data-ds-tooltip-named><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-pencil"></use></svg></a>
+              <form method="post" action="/users/1044/reset-password"><button type="submit" class="ds-icon-button is-sm btn-warning" aria-label="Reset password of Mei Tanaka" data-ds-tooltip="Reset password of Mei Tanaka" data-ds-tooltip-named data-ds-confirm="Reset password of Mei Tanaka?" data-ds-confirm-text="The user signs in with a one-time link sent by email." data-ds-confirm-label="Send link" data-ds-confirm-tone="primary"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-key"></use></svg></button></form>
+              <form method="post" action="/users/1044/disable"><button type="submit" class="ds-icon-button is-sm btn-error" aria-label="Disable Mei Tanaka" data-ds-tooltip="Disable Mei Tanaka" data-ds-tooltip-named data-ds-confirm="Disable Mei Tanaka?" data-ds-confirm-text="The user can no longer sign in. You can enable the account again." data-ds-confirm-label="Disable"><svg class="ds-icon" aria-hidden="true"><use href="#ds-icon-ban"></use></svg></button></form>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+```
+
 ```html preview title="Wide table with pinned columns"
 <div class="ds-card">
   <p class="ds-table-hint" data-ds-scroll-hint>Scroll sideways to see more columns. The invoice number stays in view.</p>
@@ -222,6 +276,7 @@ A table lines up records so people can scan and compare values in columns. Pick 
 - `caption` (with `small` for a second line), `thead th`, `tbody tr`, `tfoot`.
 - Modifiers: `is-compact`, `is-comfortable`, `is-striped`; rows `is-selected`, `is-flagged`, `is-muted`, `is-clickable`, `ds-group-row`, `ds-detail-row`, `ds-tree-child`, `ds-tree-summary`, `ds-table-state`.
 - Cells: `.ds-num`, `.ds-unit`, `.ds-nowrap`, `.ds-cell-truncate`, `.ds-cell-muted`, `.ds-cell-main`, `.ds-cell-title`, `.ds-cell-sub`, `.ds-primary-cell`, `.ds-actions-cell`, `.ds-row-actions`, `.ds-pick`, `.ds-sort`, `.ds-cell-skeleton`.
+- Row actions: `td.ds-actions-cell` > `.ds-row-actions` (`role="group"`, `aria-label` with the record) > `.ds-icon-button.is-sm` with a tone and `data-ds-tooltip`; a `form` around each POST button.
 
 ## Usage
 
@@ -234,6 +289,16 @@ A table lines up records so people can scan and compare values in columns. Pick 
 - Do not rely on a coloured edge alone for flagged rows. State the reason in a cell.
 - Do not show more than 7 columns in `.ds-table`. Move the rest into a detail row or a wide table.
 
+### Row actions
+
+- Put them in the last column, `td.ds-actions-cell > .ds-row-actions`, and give the header cell a visually hidden "Actions".
+- Use small icon buttons (`.ds-icon-button.is-sm`, 32px, 44px hit area on touch), each with a tooltip and a name that includes the record ("Edit Ayu Lestari").
+- Tone by effect: view, copy and move neutral; edit primary; details and history info; risky but reversible (archive, suspend, reset) warning; enable success; disable and delete error, always behind a confirmation (`data-ds-confirm` or an [alert dialog](./alert-dialog.md)).
+- Show at most 3 or 4 icons. With more actions keep the 1 or 2 most used and move the rest to a [dropdown menu](./dropdown-menu.md) behind a `more` button, as in the [data table](./data-table.md).
+- Keep the same actions in the same order on every row. Leave out an action that never applies to a row; use `aria-disabled` with a reason for one that applies later ("Deactivate the project first").
+- Change data only with POST: a `form` around one `type="submit"` button, never a link.
+- Touch screens show no tooltips. Use glyphs people know (eye, pencil, trash); the accessible name still names each button for screen readers.
+
 ## Accessibility
 
 - Use real `table`, `th scope="col"` and `th scope="row"` (totals). Do not use `div` grids for data.
@@ -241,6 +306,7 @@ A table lines up records so people can scan and compare values in columns. Pick 
 - Sort headers expose `aria-sort`; the link or button says the next action in `title`.
 - Selected rows set `aria-selected` and the checkbox is the control; the 3px edge and the tint are additions.
 - Row checkboxes and tree toggles have an accessible name that includes the record (`Select INV-2026-0421`).
+- Row actions are a `role="group"` named after the record ("Actions for Ayu Lestari"). Each icon button names the action and the record, because screen reader users often list the buttons of a page out of context.
 - Loading containers set `aria-busy="true"`; empty and error rows use plain text, the error row `role="alert"`.
 - Forced colours: the selected row edge becomes a `Highlight` border; skeleton bars get a border.
 - Motion: expanding rows fades and settles 5px over 160ms; collapse takes 140ms. Reduced motion removes the move and keeps the fade.
@@ -272,6 +338,21 @@ Sort headers and the pager are partials. Sort and paging run on the server, so a
 ```
 
 `ListSort.Parse(sort, direction, allowedKeys, defaultKey)` checks the key against an allow-list, `PageSizes.Normalize(size)` limits the page size to 10, 20, 50 or 100 and `QueryUrl.With(Request, ("page", "2"))` keeps the rest of the query. See the [data table](./data-table.md) for the whole pattern.
+
+Row actions: `<ds-row-actions label="…">` renders `div.ds-row-actions[role=group]` with the label as its name, and `<ds-icon-button>` renders each icon button with its tooltip.
+
+```cshtml
+<td class="ds-actions-cell">
+    <ds-row-actions label="@($"Actions for {user.Name}")">
+        <ds-icon-button icon="eye" label="@($"View {user.Name}")" size="sm" href="@Url.Page("Details", new { user.Id })" />
+        <ds-icon-button icon="pencil" label="@($"Edit {user.Name}")" tone="primary" size="sm" href="@Url.Page("Edit", new { user.Id })" />
+        <form method="post" asp-page-handler="Disable" asp-route-id="@user.Id">
+            <ds-icon-button icon="ban" label="@($"Disable {user.Name}")" tone="danger" size="sm" type="submit"
+                            data-ds-confirm="@($"Disable {user.Name}?")" data-ds-confirm-label="Disable" />
+        </form>
+    </ds-row-actions>
+</td>
+```
 
 ## JavaScript
 
