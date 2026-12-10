@@ -2,10 +2,31 @@
 title: Changelog
 group: reference
 order: 5
-summary: Release history: 2.0.3 (asp-for field values), 2.0.2 (offline install), 2.0.1 (NuGet package), 2.0.0 (universal, bilingual, complete catalog) and 1.0.0 (first release).
+summary: Release history: 2.1.0 (icon button tones and tooltips, row actions), 2.0.3 (asp-for values), 2.0.2 (offline install), 2.0.1 (NuGet), 2.0.0 and 1.0.0.
 ---
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow SemVer: a change to a token or class that forces a project to change its markup raises the major version. The same text is in `CHANGELOG.md` at the repository root.
+
+## 2.1.0 - 2026-12-10
+
+### Changed
+
+- Tones now show on standard and outlined icon buttons. `btn-primary`, `btn-info`, `btn-success`, `btn-warning`, `btn-error`, `btn-neutral` and `btn-accent` colour the glyph, the hover, pressed and selected layers and, for the status tones, the focus ring; outlined mixes its edge from the tone. Until now only tonal and filled icon buttons showed the tone, so apps that already pass a tone to a standard or outlined icon button will see the colour change. Tone glyphs measure 4.3:1 or more in both themes. See [Icon button](./icon-button.md#tones).
+- `<ds-icon-button>` shows a DS tooltip by default: it writes `data-ds-tooltip` (the label) and `data-ds-tooltip-named` next to `aria-label`, and no longer writes the native `title`. With `disabled-reason` the tooltip shows the label and the reason; `aria-disabled` and the description stay. `tooltip="false"` brings back the native `title`, and a `title` written on the element becomes the tooltip text.
+
+### Added
+
+- `tooltip`, `tooltip-placement` and `tooltip-kbd` on `<ds-icon-button>`.
+- `tone="primary"` on `<ds-icon-button>` and `<ds-button>`; it renders `btn-primary` (it rendered no class before).
+- `<ds-row-actions label="…">` renders `div.ds-row-actions` with `role="group"` and the label as its name. [Table](./table.md#row-actions) and [Data table](./data-table.md) document the row action pattern: small icon buttons with a tone and a tooltip, at most 3 or 4, a menu for the rest, POST actions in a `form`.
+- `NavItem.Key` (optional, last parameter): `_DsSidebarNav` writes it as `data-ds-nav-key` on the link, so script can keep a live badge such as an alarm count up to date. See [Sidebar](./sidebar.md#javascript).
+- The Razor demo has an actions column with icon buttons.
+
+### Fixed
+
+- `.ds-row-actions` no longer pads square buttons and icon buttons (`btn-square`, `btn-circle`, `.ds-icon-button`), so they stay square. A `form` inside it takes no space of its own.
+- On screens 640px and narrower, where `.ds-table` and `.ds-list-table` rows become cards, the actions cell now spans the card and its buttons start at the reading edge. It kept the 1% column width of the table, so only the last of several buttons was visible.
+- Includes 2.0.3 (`<ds-field asp-for>` writes the model value into the control), which was on the Citia feed but had no GitHub release.
 
 ## 2.0.3 - 25 Nov 2026
 

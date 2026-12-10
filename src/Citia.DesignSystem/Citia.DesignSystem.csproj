@@ -5,7 +5,7 @@
     <RootNamespace>Citia.DesignSystem</RootNamespace>
     <PackageId>Citia.DesignSystem</PackageId>
     <!-- Single source of the package version. tools/release.ps1 publishes this version and refuses one that is already on the feed. -->
-    <Version>2.0.3</Version>
+    <Version>2.1.0</Version>
     <Description>Citia Design System for ASP.NET Core: design tokens, CSS components (Tailwind CSS v4 + daisyUI 5), vanilla JavaScript behaviours, Razor tag helpers and partials, in English and Indonesian.</Description>
     <PackageProjectUrl>https://design.citia-engineering.com</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>

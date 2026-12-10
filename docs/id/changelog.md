@@ -2,10 +2,31 @@
 title: Catatan perubahan
 group: reference
 order: 5
-summary: Riwayat rilis: 2.0.3 (nilai field asp-for), 2.0.2 (instalasi offline), 2.0.1 (paket NuGet), 2.0.0 (universal, dua bahasa, katalog lengkap) dan 1.0.0 (rilis pertama).
+summary: Riwayat rilis: 2.1.0 (tone dan tooltip icon button, aksi baris), 2.0.3 (nilai asp-for), 2.0.2 (instalasi offline), 2.0.1 (NuGet), 2.0.0 dan 1.0.0.
 ---
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Versi mengikuti SemVer: perubahan token atau class yang memaksa proyek mengubah markup menaikkan versi mayor. Teks yang sama ada di `CHANGELOG.md` di akar repositori (bahasa Inggris).
+
+## 2.1.0 - 2026-12-10
+
+### Diubah
+
+- Tone kini tampak pada icon button standard dan outlined. `btn-primary`, `btn-info`, `btn-success`, `btn-warning`, `btn-error`, `btn-neutral`, dan `btn-accent` mewarnai ikon, layer hover, tekan, dan terpilih, serta focus ring untuk tone status; outlined mencampur tepinya dari tone. Sebelumnya hanya icon button tonal dan filled yang menampilkan tone, sehingga aplikasi yang sudah memberi tone pada icon button standard atau outlined akan melihat warnanya berubah. Ikon bertone terukur 4,3:1 atau lebih di kedua tema. Lihat [Icon button](./icon-button.md#tone).
+- `<ds-icon-button>` menampilkan tooltip DS secara bawaan: ia menulis `data-ds-tooltip` (label) dan `data-ds-tooltip-named` di samping `aria-label`, dan tidak lagi menulis `title` native. Dengan `disabled-reason` tooltip menampilkan label dan alasannya; `aria-disabled` dan deskripsinya tetap ada. `tooltip="false"` mengembalikan `title` native, dan `title` yang ditulis pada elemen menjadi teks tooltip.
+
+### Ditambahkan
+
+- `tooltip`, `tooltip-placement`, dan `tooltip-kbd` pada `<ds-icon-button>`.
+- `tone="primary"` pada `<ds-icon-button>` dan `<ds-button>`; menghasilkan `btn-primary` (sebelumnya tidak menghasilkan class apa pun).
+- `<ds-row-actions label="…">` merender `div.ds-row-actions` dengan `role="group"` dan label sebagai namanya. [Table](./table.md#aksi-baris) dan [Data table](./data-table.md) mendokumentasikan pola aksi baris: icon button kecil dengan tone dan tooltip, paling banyak 3 atau 4, menu untuk sisanya, aksi POST di dalam `form`.
+- `NavItem.Key` (opsional, parameter terakhir): `_DsSidebarNav` menulisnya sebagai `data-ds-nav-key` pada tautan, sehingga skrip bisa memperbarui badge langsung seperti jumlah alarm. Lihat [Sidebar](./sidebar.md#javascript).
+- Contoh Razor punya kolom aksi dengan icon button.
+
+### Diperbaiki
+
+- `.ds-row-actions` tidak lagi memberi padding pada tombol persegi dan icon button (`btn-square`, `btn-circle`, `.ds-icon-button`), sehingga tetap persegi. `form` di dalamnya tidak memakan ruang sendiri.
+- Di layar 640px atau lebih sempit, tempat baris `.ds-table` dan `.ds-list-table` menjadi kartu, sel aksi kini selebar kartu dan tombolnya mulai dari tepi baca. Sebelumnya sel itu tetap selebar kolom 1% milik tabel, sehingga dari beberapa tombol hanya yang terakhir yang terlihat.
+- Menyertakan 2.0.3 (`<ds-field asp-for>` menulis nilai model ke kontrol), yang sudah ada di feed Citia tetapi belum punya rilis GitHub.
 
 ## 2.0.3 - 25 Nov 2026
 
