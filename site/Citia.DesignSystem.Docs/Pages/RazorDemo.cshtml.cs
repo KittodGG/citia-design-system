@@ -77,6 +77,8 @@ static class DemoText
             ["trial"] = "Trial", ["general"] = "General",
             ["overview"] = "Overview", ["work"] = "Work", ["projects"] = "Projects", ["tasks"] = "Tasks",
             ["admin"] = "Administration", ["users"] = "Users", ["settings"] = "Integrations",
+            ["actions"] = "Actions", ["actionsFor"] = "Actions for", ["edit"] = "Edit", ["activate"] = "Activate", ["deactivate"] = "Deactivate",
+            ["delete"] = "Delete", ["deleteReason"] = "Deactivate the project first",
         },
         ["id"] = new()
         {
@@ -103,6 +105,8 @@ static class DemoText
             ["trial"] = "Uji coba", ["general"] = "Umum",
             ["overview"] = "Ringkasan", ["work"] = "Pekerjaan", ["projects"] = "Proyek", ["tasks"] = "Tugas",
             ["admin"] = "Administrasi", ["users"] = "Pengguna", ["settings"] = "Integrasi",
+            ["actions"] = "Aksi", ["actionsFor"] = "Aksi untuk", ["edit"] = "Ubah", ["activate"] = "Aktifkan", ["deactivate"] = "Nonaktifkan",
+            ["delete"] = "Hapus", ["deleteReason"] = "Nonaktifkan proyek dulu",
         },
     };
 

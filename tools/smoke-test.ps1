@@ -180,6 +180,11 @@ app.Run();
 </form>
 
 <ds-empty icon="receipt" title="No invoices yet">Invoices you create appear here.</ds-empty>
+
+<ds-row-actions label="Actions for PRJ-1024">
+    <ds-icon-button id="smoke-ib" icon="pencil" label="Edit PRJ-1024" tone="primary" size="sm" />
+    <ds-icon-button id="smoke-ib-title" icon="trash" label="Delete PRJ-1024" tone="danger" size="sm" tooltip="false" />
+</ds-row-actions>
 '@
 
     Write-Utf8 (Join-Path $PWD 'Pages/Index.cshtml.cs') @'
@@ -222,6 +227,13 @@ public class IndexModel : PageModel
         Check ($html -match 'class="ds-empty') 'ds-empty rendered'
         Check ($html -match '<symbol') '_DsIconSprite rendered'
         Check ($html -match 'ds-toast') '_DsToast rendered'
+        $ib = [regex]::Match($html, '<button[^>]*\sid="smoke-ib"[^>]*>').Value
+        Check ($ib -match 'data-ds-tooltip="Edit PRJ-1024"' -and $ib -match 'data-ds-tooltip-named' -and $ib -notmatch '\stitle=') 'ds-icon-button renders a DS tooltip and no title'
+        Check ($ib -match 'class="[^"]*\bbtn-primary\b') 'ds-icon-button tone="primary" renders btn-primary'
+        $ibTitle = [regex]::Match($html, '<button[^>]*\sid="smoke-ib-title"[^>]*>').Value
+        Check ($ibTitle -match '\stitle="Delete PRJ-1024"' -and $ibTitle -notmatch 'data-ds-tooltip') 'ds-icon-button tooltip="false" renders the native title'
+        $group = [regex]::Match($html, '<div[^>]*\bds-row-actions\b[^>]*>').Value
+        Check ($group -match 'role="group"' -and $group -match 'aria-label="Actions for PRJ-1024"') 'ds-row-actions renders a named group'
 
         $css = [regex]::Match($html, '(?:href)="([^"]*_content/Citia\.DesignSystem/css/ds[^"]*\.css[^"]*)"').Groups[1].Value
         $js = [regex]::Match($html, '(?:src|href)="([^"]*_content/Citia\.DesignSystem/js/ds[^"]*\.js[^"]*)"').Groups[1].Value

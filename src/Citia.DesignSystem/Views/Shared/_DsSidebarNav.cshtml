@@ -3,21 +3,37 @@
   Sidebar navigation. Two levels told apart by control type: a group is a button (chevron, aria-expanded), an item is a link (icon).
   A group holding the current page is forced open; elsewhere the user's last choice wins (localStorage <prefix>-nav-groups).
   Only this list scrolls; its position survives navigation (sessionStorage <prefix>-nav-scroll).
+  NavItem.Key becomes data-ds-nav-key on the link, the hook for a badge that application script keeps up to date.
 *@
 @functions {
     static string Slug(string key) => System.Text.RegularExpressions.Regex.Replace(key.ToLowerInvariant(), "[^a-z0-9]+", "-");
 }
 @{
+    void Content(NavItem item)
+    {
+        @Icon.Svg(item.Icon)<span>@item.Label</span>
+        @if (!string.IsNullOrEmpty(item.Badge))
+        {
+            <span class="ds-nav-badge@(item.BadgeTone is null ? "" : " is-" + item.BadgeTone)">@item.Badge</span>
+        }
+    }
+
+    // Razor writes a data-* attribute even when its value is null, so the link without a key is a separate branch.
     void Item(NavItem item)
     {
         <li>
-            <a class="ds-nav-link" href="@(item.Disabled ? null : item.Href)" aria-current="@(item.Active ? "page" : null)" aria-disabled="@(item.Disabled ? "true" : null)" aria-label="@item.Label">
-                @Icon.Svg(item.Icon)<span>@item.Label</span>
-                @if (!string.IsNullOrEmpty(item.Badge))
-                {
-                    <span class="ds-nav-badge@(item.BadgeTone is null ? "" : " is-" + item.BadgeTone)">@item.Badge</span>
-                }
-            </a>
+            @if (string.IsNullOrEmpty(item.Key))
+            {
+                <a class="ds-nav-link" href="@(item.Disabled ? null : item.Href)" aria-current="@(item.Active ? "page" : null)" aria-disabled="@(item.Disabled ? "true" : null)" aria-label="@item.Label">
+                    @{ Content(item); }
+                </a>
+            }
+            else
+            {
+                <a class="ds-nav-link" href="@(item.Disabled ? null : item.Href)" aria-current="@(item.Active ? "page" : null)" aria-disabled="@(item.Disabled ? "true" : null)" aria-label="@item.Label" data-ds-nav-key="@item.Key">
+                    @{ Content(item); }
+                </a>
+            }
         </li>
     }
 }

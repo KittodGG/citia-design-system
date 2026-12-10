@@ -33,9 +33,11 @@ static class ActionClasses
         _ => "",
     };
 
-    /// <summary>Tone for quiet styles (outline, soft, ghost, link): danger/error, success, warning, info, neutral, accent.</summary>
+    /// <summary>Tone for quiet styles (outline, soft, ghost, link) and icon buttons: primary, danger/error, success, warning, info, neutral, accent.</summary>
+    /// <remarks>Always a btn-* class: is-success on a button is the transient success flash, not a tone.</remarks>
     public static string Tone(string? tone) => (tone ?? "").Trim().ToLowerInvariant() switch
     {
+        "primary" => "btn-primary",
         "danger" or "error" or "destructive" => "btn-error",
         "success" => "btn-success",
         "warning" => "btn-warning",
@@ -71,18 +73,19 @@ static class ActionClasses
         new HtmlString($"<span class=\"ds-visually-hidden\"> {WebUtility.HtmlEncode(DsText.T("actions.newTab"))}</span>");
 
     /// <summary>Common attributes for a control that may be an anchor or a button: disabled, aria-disabled with a reason, or busy.</summary>
-    public static void Availability(TagHelperOutput output, bool anchor, bool disabled, string? reason, bool loading, out string? reasonId)
+    /// <remarks>Pass <c>nativeTitle: false</c> when a DS tooltip shows the reason instead of the native title.</remarks>
+    public static void Availability(TagHelperOutput output, bool anchor, bool disabled, string? reason, bool loading, out string? reasonId, bool nativeTitle = true)
     {
         reasonId = null;
         if (loading) output.Attributes.SetAttribute("aria-busy", "true");
         if (!disabled && string.IsNullOrEmpty(reason)) return;
         if (!string.IsNullOrEmpty(reason))
         {
-            // aria-disabled keeps the control focusable, so the reason can be read: title for the pointer, a description for assistive technology.
+            // aria-disabled keeps the control focusable, so the reason can be read: title (or a DS tooltip) for the pointer, a description for assistive technology.
             reasonId = NextId("ds-reason");
             output.Attributes.SetAttribute("aria-disabled", "true");
             output.Attributes.SetAttribute("aria-describedby", reasonId);
-            output.Attributes.SetAttribute("title", reason);
+            if (nativeTitle) output.Attributes.SetAttribute("title", reason);
         }
         else if (anchor)
         {
@@ -106,7 +109,7 @@ static class ActionClasses
 /// <summary>
 /// <c>&lt;ds-button variant="primary" size="md" icon="send" loading-label="Sending…"&gt;Send invoice&lt;/ds-button&gt;</c> renders <c>&lt;button class="btn …"&gt;</c>.
 /// Variants: primary, secondary (default), outline, soft, ghost, link, neutral, destructive, success, warning, info, accent, excel, pdf.
-/// <c>tone</c> colours the quiet variants (danger, success, warning, info). With <c>href</c> the output is an anchor.
+/// <c>tone</c> colours the quiet variants (primary, danger, success, warning, info, neutral, accent). With <c>href</c> the output is an anchor.
 /// <c>disabled-reason</c> renders aria-disabled (focusable) with the reason as title and description; <c>disabled</c> alone renders the native attribute.
 /// <c>loading</c> renders aria-busy="true" (spinner, input blocked); <c>loading-label</c> is the text shown while a submit is busy (data-ds-loading-label).
 /// <c>pressed</c> makes it a toggle button (aria-pressed).
@@ -187,8 +190,12 @@ public sealed class DsButtonTagHelper : TagHelper
 }
 
 /// <summary>
-/// <c>&lt;ds-icon-button icon="trash" label="Delete invoice INV-2026-0418" variant="standard" size="md" badge="3" /&gt;</c> renders a square icon button.
-/// <c>label</c> is required: it is the accessible name and the tooltip (title). Variants: standard (default), filled, tonal, outlined.
+/// <c>&lt;ds-icon-button icon="trash" label="Delete invoice INV-2026-0418" variant="standard" tone="danger" size="md" badge="3" /&gt;</c> renders a square icon button.
+/// <c>label</c> is required: it is the accessible name (aria-label) and the text of the DS tooltip (data-ds-tooltip, no native title).
+/// Variants: standard (default), filled, tonal, outlined. <c>tone</c> (primary, info, success, warning, danger, neutral, accent) colours the glyph
+/// of standard and outlined, the tint of tonal and the fill of filled.
+/// <c>tooltip="false"</c> falls back to the native title; <c>tooltip-placement</c> and <c>tooltip-kbd</c> pass through to the tooltip.
+/// <c>disabled-reason</c> renders aria-disabled (focusable) with the reason as description and in the tooltip.
 /// <c>badge</c> is a short count, <c>badge-dot</c> a dot. <c>round</c> makes it a circle.
 /// </summary>
 [HtmlTargetElement("ds-icon-button", TagStructure = TagStructure.WithoutEndTag)]
@@ -208,6 +215,12 @@ public sealed class DsIconButtonTagHelper : TagHelper
     public string? DisabledReason { get; set; }
     public string? Href { get; set; }
     public string Type { get; set; } = "button";
+    /// <summary>DS tooltip with the label (default). <c>false</c> renders the native title attribute instead.</summary>
+    public bool Tooltip { get; set; } = true;
+    /// <summary>top (default), bottom, left, right, optional -start or -end.</summary>
+    public string? TooltipPlacement { get; set; }
+    /// <summary>Shortcut shown after the tooltip text, for example "E" or "Ctrl K".</summary>
+    public string? TooltipKbd { get; set; }
 
     public override void Process(TagHelperContext context, TagHelperOutput output)
     {
@@ -237,10 +250,11 @@ public sealed class DsIconButtonTagHelper : TagHelper
         }
         var name = string.IsNullOrEmpty(Badge) ? Label : $"{Label}, {Badge}";
         output.Attributes.SetAttribute("aria-label", name);
-        if (!output.Attributes.ContainsName("title") && string.IsNullOrEmpty(DisabledReason)) output.Attributes.SetAttribute("title", Label);
+        if (Tooltip) SetTooltip(output);
+        else if (!output.Attributes.ContainsName("title") && string.IsNullOrEmpty(DisabledReason)) output.Attributes.SetAttribute("title", Label);
         if (Pressed is { } pressed) output.Attributes.SetAttribute("aria-pressed", pressed ? "true" : "false");
 
-        ActionClasses.Availability(output, anchor, Disabled, DisabledReason, Loading, out var reasonId);
+        ActionClasses.Availability(output, anchor, Disabled, DisabledReason, Loading, out var reasonId, nativeTitle: !Tooltip);
 
         var html = new HtmlContentBuilder();
         if (!string.IsNullOrEmpty(Icon)) html.AppendHtml(ActionClasses.Svg(Icon, "ds-icon"));
@@ -248,6 +262,50 @@ public sealed class DsIconButtonTagHelper : TagHelper
         else if (!string.IsNullOrEmpty(Badge)) html.AppendHtml("<span class=\"ds-icon-button__badge\" aria-hidden=\"true\">").Append(Badge).AppendHtml("</span>");
         output.Content.SetHtmlContent(html);
         ActionClasses.AppendReason(output, reasonId, DisabledReason);
+    }
+
+    void SetTooltip(TagHelperOutput output)
+    {
+        // A title written on the element (how the tooltip text was changed before 2.1) becomes the DS tooltip text, so two tooltips never show.
+        if (output.Attributes.TryGetAttribute("title", out var title))
+        {
+            output.Attributes.Remove(title);
+            if (!output.Attributes.ContainsName("data-ds-tooltip")) output.Attributes.SetAttribute(new TagHelperAttribute("data-ds-tooltip", title.Value, title.ValueStyle));
+        }
+        if (!string.IsNullOrEmpty(DisabledReason))
+        {
+            // Rich tooltip: what the control does, then why it is unavailable. The reason is also the aria-describedby text.
+            output.Attributes.SetAttribute("data-ds-tooltip-title", Label);
+            output.Attributes.SetAttribute("data-ds-tooltip", DisabledReason);
+        }
+        else if (!output.Attributes.ContainsName("data-ds-tooltip"))
+        {
+            output.Attributes.SetAttribute("data-ds-tooltip", Label);
+        }
+        // aria-label already names the control: tooltip.js must not add the same text again as a description.
+        output.Attributes.SetAttribute("data-ds-tooltip-named", "");
+        if (!string.IsNullOrEmpty(TooltipPlacement)) output.Attributes.SetAttribute("data-ds-tooltip-placement", TooltipPlacement);
+        if (!string.IsNullOrEmpty(TooltipKbd)) output.Attributes.SetAttribute("data-ds-tooltip-kbd", TooltipKbd);
+    }
+}
+
+/// <summary>
+/// <c>&lt;ds-row-actions label="Actions for INV-2026-0418"&gt;…&lt;/ds-row-actions&gt;</c> renders <c>div.ds-row-actions[role=group]</c>
+/// named by <c>label</c>. Put it in <c>td.ds-actions-cell</c> with at most 3 or 4 small icon buttons, or a menu trigger.
+/// </summary>
+[HtmlTargetElement("ds-row-actions")]
+public sealed class DsRowActionsTagHelper : TagHelper
+{
+    /// <summary>Accessible name of the group; name the record ("Actions for INV-2026-0418").</summary>
+    public string? Label { get; set; }
+
+    public override void Process(TagHelperContext context, TagHelperOutput output)
+    {
+        output.TagName = "div";
+        output.TagMode = TagMode.StartTagAndEndTag;
+        Classes.Add(output, "ds-row-actions");
+        output.Attributes.SetAttribute("role", "group");
+        if (!string.IsNullOrEmpty(Label)) output.Attributes.SetAttribute("aria-label", Label);
     }
 }
 

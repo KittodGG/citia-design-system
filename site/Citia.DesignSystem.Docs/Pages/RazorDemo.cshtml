@@ -8,7 +8,7 @@
     var nav = new NavModel(
         [new NavItem(Model.T("overview"), here, "dashboard", Active: true)],
         [
-            new NavGroup("work", Model.T("work"), [new NavItem(Model.T("projects"), "#", "briefcase"), new NavItem(Model.T("tasks"), "#", "check-circle")]),
+            new NavGroup("work", Model.T("work"), [new NavItem(Model.T("projects"), "#", "briefcase"), new NavItem(Model.T("tasks"), "#", "check-circle", Badge: "3", BadgeTone: "error", Key: "tasks")]),
             new NavGroup("admin", Model.T("admin"), [new NavItem(Model.T("users"), "#", "users"), new NavItem(Model.T("settings"), "#", "plug")], DefaultOpen: false),
         ]);
 }
@@ -56,6 +56,7 @@
                                 <partial name="_DsSortHeader" model='new SortHeaderModel(Model.T("name"), "name", Model.Rows.Sort)' />
                                 <partial name="_DsSortHeader" model='new SortHeaderModel(Model.T("budget"), "budget", Model.Rows.Sort, Numeric: true)' />
                                 <th scope="col">@Model.T("status")</th>
+                                <th scope="col"><span class="ds-visually-hidden">@Model.T("actions")</span></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -71,6 +72,23 @@
                                     <td data-label="@Model.T("name")">@row.Name</td>
                                     <td data-label="@Model.T("budget")" class="ds-num">@Fmt.Qty(row.Budget)@if (row.Budget is not null) {<span class="ds-unit">USD</span>}</td>
                                     <td data-label="@Model.T("status")"><ds-pill tone="@(row.Active ? Tone.Success : Tone.Neutral)">@(row.Active ? Model.T("active") : Model.T("inactive"))</ds-pill></td>
+                                    <td class="ds-actions-cell">
+                                        <ds-row-actions label="@($"{Model.T("actionsFor")} {row.Code}")">
+                                            <ds-icon-button icon="pencil" label="@($"{Model.T("edit")} {row.Code}")" tone="primary" size="sm" href="#" />
+                                            @if (row.Active)
+                                            {
+                                                <ds-icon-button icon="ban" label="@($"{Model.T("deactivate")} {row.Code}")" tone="danger" size="sm"
+                                                                data-ds-confirm="@($"{Model.T("deactivate")} {row.Code}?")" data-ds-confirm-label="@Model.T("deactivate")" />
+                                                <ds-icon-button icon="trash" label="@($"{Model.T("delete")} {row.Code}")" tone="danger" size="sm" disabled-reason="@Model.T("deleteReason")" />
+                                            }
+                                            else
+                                            {
+                                                <ds-icon-button icon="check-circle" label="@($"{Model.T("activate")} {row.Code}")" tone="success" size="sm" />
+                                                <ds-icon-button icon="trash" label="@($"{Model.T("delete")} {row.Code}")" tone="danger" size="sm"
+                                                                data-ds-confirm="@($"{Model.T("delete")} {row.Code}?")" data-ds-confirm-label="@Model.T("delete")" />
+                                            }
+                                        </ds-row-actions>
+                                    </td>
                                 </tr>
                             }
                         </tbody>

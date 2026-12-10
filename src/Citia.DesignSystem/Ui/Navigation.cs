@@ -3,8 +3,9 @@ using Microsoft.AspNetCore.Http;
 namespace Citia.DesignSystem.Ui;
 
 /// <summary>Sidebar link. Every item has its own icon and keeps aria-label/title so the collapsed icon rail still names it.</summary>
-/// <remarks>Badge is a short count or word (BadgeTone: "primary" or "error"); Disabled renders aria-disabled without a link target.</remarks>
-public sealed record NavItem(string Label, string Href, string Icon, bool Active = false, string? Badge = null, string? BadgeTone = null, bool Disabled = false);
+/// <remarks>Badge is a short count or word (BadgeTone: "primary" or "error"); Disabled renders aria-disabled without a link target.
+/// Key is rendered as data-ds-nav-key on the link, so application script can find the item and set a live badge (an alarm count).</remarks>
+public sealed record NavItem(string Label, string Href, string Icon, bool Active = false, string? Badge = null, string? BadgeTone = null, bool Disabled = false, string? Key = null);
 
 /// <summary>Sidebar group: a button with a chevron (aria-expanded) above a list of links. Key persists the open state.</summary>
 public sealed record NavGroup(string Key, string Label, IReadOnlyList<NavItem> Items, bool DefaultOpen = true)
